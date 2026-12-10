@@ -1,0 +1,9 @@
+# aiglass 앱 pip 의존성 (OS 빌드 시 /opt/aiglass/venv 에 설치)
+# picamera2 / libcamera / lgpio / Pillow 는 apt(python3-*)에서 오므로 여기 넣지 않음
+# (venv 는 --system-site-packages)
+anthropic>=2.19,<3
+# HTTP 클라이언트는 anthropic 2.x 가 의존하는 httpx2 를 STT/TTS 에서도 재사용 (별도 설치 불필요)
+luma.oled>=3.13
+gpiozero>=2.0
+spidev>=3.6
+smbus2>=0.5

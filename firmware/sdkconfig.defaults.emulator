@@ -1,0 +1,22 @@
+# Board "emulator": the real firmware on Espressif QEMU (tools/emulate.sh, EMULATOR.md).
+# Same 16 MB layout as aiglass_v1; only what QEMU cannot do differs.
+CONFIG_AIGLASS_BOARD_EMULATOR=y
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions_16mb.csv"
+# QEMU has UART0, not the USB-Serial-JTAG console
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+# Wi-Fi radio is not emulated: the virtual Wi-Fi runs on the OpenCores NIC (QEMU user net)
+CONFIG_ETH_USE_OPENETH=y
+CONFIG_ETH_OPENETH_DMA_RX_BUFFER_NUM=8
+CONFIG_ETH_OPENETH_DMA_TX_BUFFER_NUM=4
+# light sleep / DFS are not emulated
+CONFIG_PM_ENABLE=n
+CONFIG_FREERTOS_USE_TICKLESS_IDLE=n
+# QEMU flash model: plain DIO (the QIO enable sequence is not emulated)
+CONFIG_ESPTOOLPY_FLASHMODE_DIO=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+CONFIG_BOOTLOADER_LOG_LEVEL_INFO=y
+# This QEMU build crashes with its octal-PSRAM model; quad PSRAM is the same 8 MB
+# heap to the software (only slower on real silicon, which does not apply here).
+CONFIG_SPIRAM_MODE_QUAD=y
+CONFIG_SPIRAM_SPEED_40M=y

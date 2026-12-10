@@ -1,0 +1,63 @@
+#!/bin/bash
+# Read-only root filesystem for AiGlass (protects the SD card from sudden power loss).
+#   sudo aiglass-readonly enable    # needs a reboot
+#   sudo aiglass-readonly disable   # needs a reboot
+#   aiglass-readonly status
+#
+# How: Raspberry Pi OS overlayroot (raspi-config "Overlay File System").
+# Root becomes RAM-backed; app data (/var/lib/aiglass: photos, logs) is kept
+# on the FAT boot partition in /boot/firmware/aiglass-data via a bind mount.
+# aiglass.toml stays editable from a PC as before.
+set -euo pipefail
+
+FSTAB=/etc/fstab
+DATA=/boot/firmware/aiglass-data
+MARK="# aiglass-readonly"
+BIND="$DATA /var/lib/aiglass none bind,nofail,x-systemd.requires-mounts-for=/boot/firmware 0 0 $MARK"
+
+overlay_now()  { grep -q "overlayroot=tmpfs" /proc/cmdline; }
+overlay_conf() { grep -q "overlayroot=tmpfs" /boot/firmware/cmdline.txt; }
+
+# run a command against the real (lower) root even while the overlay is active
+lower() {
+	if overlay_now; then overlayroot-chroot "$@"; else "$@"; fi
+}
+
+boot_mount_opts() {
+	# FAT has no owners: give the aiglass group write access to the boot partition
+	local gid; gid="$(getent group aiglass | cut -d: -f3)"
+	lower sed -i -E "s#^(\S+\s+/boot/firmware\s+vfat\s+)\S+#\1defaults,gid=${gid},dmask=0007,fmask=0117#" "$FSTAB"
+}
+
+status() {
+	echo "overlay configured : $(overlay_conf && echo yes || echo no)"
+	echo "overlay active now : $(overlay_now && echo yes || echo no)"
+	echo "app data bind      : $(grep -q "$MARK" "$FSTAB" && echo "$DATA" || echo /var/lib/aiglass on rootfs)"
+}
+
+need_root() { [ "$(id -u)" = 0 ] || { echo "run as root (sudo)" >&2; exit 1; }; }
+
+case "${1:-status}" in
+enable)
+	need_root
+	dpkg -s overlayroot >/dev/null 2>&1 || apt-get install -y overlayroot
+	mkdir -p "$DATA"
+	# keep what's already there
+	if ! mountpoint -q /var/lib/aiglass; then
+		cp -rn /var/lib/aiglass/. "$DATA/" 2>/dev/null || true
+	fi
+	boot_mount_opts
+	grep -q "$MARK" "$FSTAB" || echo "$BIND" | lower tee -a "$FSTAB" >/dev/null
+	raspi-config nonint do_overlayfs 0
+	echo "read-only root enabled. Reboot to apply: sudo reboot"
+	;;
+disable)
+	need_root
+	lower sed -i "\#${MARK}#d" "$FSTAB"
+	raspi-config nonint do_overlayfs 1
+	echo "read-only root disabled. Reboot to apply: sudo reboot"
+	echo "(photos/logs saved in $DATA are not copied back automatically)"
+	;;
+status) status ;;
+*) echo "usage: $0 enable|disable|status" >&2; exit 2 ;;
+esac

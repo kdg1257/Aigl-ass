@@ -1,0 +1,24 @@
+# pi-gen config for AiGlass OS. build.sh copies this into pi-gen as "config".
+# Override any value with environment variables when running build.sh,
+# e.g.  FIRST_USER_PASS='my-secret' PUBKEY_SSH_FIRST_USER="$(cat ~/.ssh/id_ed25519.pub)" ./build.sh
+IMG_NAME="aiglass-os"
+PI_GEN_RELEASE="AiGlass OS"
+RELEASE="trixie"
+DEPLOY_COMPRESSION="xz"
+COMPRESSION_LEVEL=6
+TARGET_HOSTNAME="aiglass"
+LOCALE_DEFAULT="en_US.UTF-8"
+KEYBOARD_KEYMAP="us"
+KEYBOARD_LAYOUT="English (US)"
+TIMEZONE_DEFAULT="Asia/Seoul"
+WPA_COUNTRY="KR"
+# login user == service user. No "pi" user. Password must be changed at first login.
+FIRST_USER_NAME="aiglass"
+FIRST_USER_PASS="${FIRST_USER_PASS:-aiglass}"
+DISABLE_FIRST_BOOT_USER_RENAME=1
+ENABLE_SSH=1
+PUBKEY_SSH_FIRST_USER="${PUBKEY_SSH_FIRST_USER:-}"
+PUBKEY_ONLY_SSH="${PUBKEY_ONLY_SSH:-0}"
+# Wi-Fi comes from aiglass.toml via aiglass-firstboot, not cloud-init/netplan
+ENABLE_CLOUD_INIT=0
+STAGE_LIST="stage0 stage1 stage2 stage-aiglass"

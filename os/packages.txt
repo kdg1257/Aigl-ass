@@ -1,0 +1,32 @@
+# AiGlass OS apt packages (shared by pi-gen stage and install.sh)
+# Comments and blank lines are ignored.
+# camera
+python3-picamera2
+python3-libcamera
+# python runtime (anthropic SDK etc. come from pip into the venv)
+python3-venv
+python3-pil
+python3-numpy
+python3-lgpio
+python3-gpiozero
+python3-spidev
+python3-smbus2
+# audio (I2S mic + amp via googlevoicehat-soundcard) and offline TTS
+alsa-utils
+espeak-ng
+espeak-ng-data
+# fonts
+fonts-nanum
+# network / time (TLS needs a sane clock: no RTC on Pi Zero 2 W)
+network-manager
+ca-certificates
+fake-hwclock
+iw
+rfkill
+# lets the aiglass user run `systemctl poweroff` (low battery, long C press)
+polkitd
+# optional read-only root (aiglass-readonly)
+overlayroot
+# misc tools
+i2c-tools
+rsync

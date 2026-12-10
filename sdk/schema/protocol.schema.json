@@ -1,0 +1,1622 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://github.com/kdg1257/aigl-ass/sdk/schema/protocol.schema.json",
+ "title": "AiGlass Hub protocol v1 (JSON text frames)",
+ "description": "sdk/PROTOCOL.md 기준. app = 앱→안경 요청, device = 안경→앱 결과·이벤트. 크기 한도(텍스트 합계 2000자, 이미지 4개, 이미지 바이트)는 안경이 추가로 검사.",
+ "$defs": {
+  "el_text": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "x": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "y": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "border": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "round": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "pad": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "opaque": {
+     "type": "boolean"
+    },
+    "invert": {
+     "type": "boolean"
+    },
+    "hidden": {
+     "type": "boolean"
+    },
+    "type": {
+     "const": "text"
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 1000
+    },
+    "font": {
+     "enum": [
+      "normal",
+      "large"
+     ]
+    },
+    "align": {
+     "enum": [
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    "valign": {
+     "enum": [
+      "top",
+      "middle",
+      "bottom"
+     ]
+    },
+    "scroll": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000
+    }
+   },
+   "required": [
+    "id",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "el_list": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "x": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "y": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "border": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "round": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "pad": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "opaque": {
+     "type": "boolean"
+    },
+    "invert": {
+     "type": "boolean"
+    },
+    "hidden": {
+     "type": "boolean"
+    },
+    "type": {
+     "const": "list"
+    },
+    "items": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "string",
+      "maxLength": 40
+     }
+    },
+    "selected": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 19
+    }
+   },
+   "required": [
+    "id",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "el_image": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "x": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "y": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "border": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "round": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "pad": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "opaque": {
+     "type": "boolean"
+    },
+    "invert": {
+     "type": "boolean"
+    },
+    "hidden": {
+     "type": "boolean"
+    },
+    "type": {
+     "const": "image"
+    },
+    "data": {
+     "type": "string",
+     "contentEncoding": "base64",
+     "maxLength": 1368
+    },
+    "iw": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 128
+    },
+    "ih": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 64
+    }
+   },
+   "required": [
+    "id",
+    "type",
+    "data"
+   ],
+   "additionalProperties": false
+  },
+  "el_progress": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "x": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "y": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "border": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "round": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "pad": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "opaque": {
+     "type": "boolean"
+    },
+    "invert": {
+     "type": "boolean"
+    },
+    "hidden": {
+     "type": "boolean"
+    },
+    "type": {
+     "const": "progress"
+    },
+    "value": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    }
+   },
+   "required": [
+    "id",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "el_icon": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "x": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "y": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "border": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "round": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "pad": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "opaque": {
+     "type": "boolean"
+    },
+    "invert": {
+     "type": "boolean"
+    },
+    "hidden": {
+     "type": "boolean"
+    },
+    "type": {
+     "const": "icon"
+    },
+    "name": {
+     "enum": [
+      "mic",
+      "camera",
+      "battery",
+      "wifi",
+      "check",
+      "cross",
+      "up",
+      "down",
+      "left",
+      "right",
+      "play",
+      "pause",
+      "stop",
+      "star",
+      "heart",
+      "bell",
+      "clock",
+      "music",
+      "msg",
+      "home",
+      "gear",
+      "warn",
+      "info",
+      "dot",
+      "pin",
+      "sun",
+      "cloud",
+      "rain"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "type"
+   ],
+   "additionalProperties": false
+  },
+  "patch": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "x": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "y": {
+     "type": "integer",
+     "minimum": -128,
+     "maximum": 255
+    },
+    "w": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 128
+    },
+    "h": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 64
+    },
+    "border": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1
+    },
+    "round": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 6
+    },
+    "pad": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 8
+    },
+    "opaque": {
+     "type": "boolean"
+    },
+    "invert": {
+     "type": "boolean"
+    },
+    "hidden": {
+     "type": "boolean"
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 1000
+    },
+    "font": {
+     "enum": [
+      "normal",
+      "large"
+     ]
+    },
+    "align": {
+     "enum": [
+      "left",
+      "center",
+      "right"
+     ]
+    },
+    "valign": {
+     "enum": [
+      "top",
+      "middle",
+      "bottom"
+     ]
+    },
+    "scroll": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000
+    },
+    "items": {
+     "type": "array",
+     "maxItems": 20,
+     "items": {
+      "type": "string",
+      "maxLength": 40
+     }
+    },
+    "selected": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 19
+    },
+    "data": {
+     "type": "string",
+     "contentEncoding": "base64",
+     "maxLength": 1368
+    },
+    "iw": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 128
+    },
+    "ih": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 64
+    },
+    "value": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 100
+    },
+    "name": {
+     "enum": [
+      "mic",
+      "camera",
+      "battery",
+      "wifi",
+      "check",
+      "cross",
+      "up",
+      "down",
+      "left",
+      "right",
+      "play",
+      "pause",
+      "stop",
+      "star",
+      "heart",
+      "bell",
+      "clock",
+      "music",
+      "msg",
+      "home",
+      "gear",
+      "warn",
+      "info",
+      "dot",
+      "pin",
+      "sun",
+      "cloud",
+      "rain"
+     ]
+    }
+   },
+   "required": [
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "element": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/el_text"
+    },
+    {
+     "$ref": "#/$defs/el_list"
+    },
+    {
+     "$ref": "#/$defs/el_image"
+    },
+    {
+     "$ref": "#/$defs/el_progress"
+    },
+    {
+     "$ref": "#/$defs/el_icon"
+    }
+   ]
+  },
+  "menu": {
+   "type": "array",
+   "maxItems": 6,
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,16}$"
+     },
+     "label": {
+      "type": "string",
+      "maxLength": 12,
+      "minLength": 1
+     }
+    },
+    "required": [
+     "id",
+     "label"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "req_hello": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "hello"
+    },
+    "app": {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[a-z0-9]+(\\.[a-z0-9_-]+)+$",
+       "maxLength": 64
+      },
+      "name": {
+       "type": "string",
+       "maxLength": 12,
+       "minLength": 1
+      },
+      "ver": {
+       "type": "string",
+       "maxLength": 32
+      }
+     },
+     "required": [
+      "id",
+      "name"
+     ],
+     "additionalProperties": false
+    },
+    "perms": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "display",
+       "input",
+       "mic",
+       "camera",
+       "imu",
+       "notify",
+       "dashboard",
+       "sound",
+       "ai"
+      ]
+     },
+     "uniqueItems": true
+    },
+    "token": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "app"
+   ],
+   "additionalProperties": false
+  },
+  "req_pair": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "pair"
+    },
+    "pin": {
+     "type": "string",
+     "pattern": "^[0-9]{6}$"
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "pin"
+   ],
+   "additionalProperties": false
+  },
+  "req_app_launch": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "app.launch"
+    },
+    "awake": {
+     "enum": [
+      "auto",
+      "always"
+     ]
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_app_exit": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "app.exit"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_display_render": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "display.render"
+    },
+    "elements": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "$ref": "#/$defs/element"
+     }
+    },
+    "focus": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "menu": {
+     "$ref": "#/$defs/menu"
+    },
+    "raw": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "elements"
+   ],
+   "additionalProperties": false
+  },
+  "req_display_update": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "display.update"
+    },
+    "set": {
+     "type": "array",
+     "maxItems": 12,
+     "items": {
+      "$ref": "#/$defs/patch"
+     }
+    },
+    "focus": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "menu": {
+     "$ref": "#/$defs/menu"
+    },
+    "raw": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_display_clear": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "display.clear"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_device_info": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "device.info"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_mic_start": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "mic.start"
+    },
+    "frame_ms": {
+     "enum": [
+      20,
+      40,
+      100
+     ]
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_mic_stop": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "mic.stop"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_camera_capture": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "camera.capture"
+    },
+    "max_side": {
+     "type": "integer",
+     "minimum": 320,
+     "maximum": 1600
+    },
+    "quality": {
+     "type": "integer",
+     "minimum": 5,
+     "maximum": 40
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_imu_start": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "imu.start"
+    },
+    "hz": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 25
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_imu_stop": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "imu.stop"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_notify": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "notify"
+    },
+    "title": {
+     "type": "string",
+     "maxLength": 16
+    },
+    "body": {
+     "type": "string",
+     "maxLength": 80
+    },
+    "ms": {
+     "type": "integer",
+     "minimum": 1000,
+     "maximum": 8000
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "req_dashboard_widget": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "dashboard.widget"
+    },
+    "text": {
+     "type": "string",
+     "maxLength": 20
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "text"
+   ],
+   "additionalProperties": false
+  },
+  "req_sound_play": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "sound.play"
+    },
+    "name": {
+     "enum": [
+      "start",
+      "ok",
+      "error",
+      "tick"
+     ]
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "name"
+   ],
+   "additionalProperties": false
+  },
+  "req_ai_ask": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "ai.ask"
+    },
+    "q": {
+     "type": "string",
+     "maxLength": 500,
+     "minLength": 1
+    },
+    "photo": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "q"
+   ],
+   "additionalProperties": false
+  },
+  "req_ping": {
+   "type": "object",
+   "properties": {
+    "v": {
+     "const": 1
+    },
+    "id": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "t": {
+     "const": "ping"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": false
+  },
+  "evt_ok": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "ok"
+    },
+    "id": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": true
+  },
+  "evt_err": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "err"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "code": {
+     "enum": [
+      "bad_request",
+      "unknown_type",
+      "version",
+      "unauthorized",
+      "not_permitted",
+      "not_foreground",
+      "busy",
+      "rate_limited",
+      "too_large",
+      "not_found",
+      "bad_pin",
+      "locked",
+      "unsupported",
+      "internal"
+     ]
+    },
+    "msg": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "code"
+   ],
+   "additionalProperties": true
+  },
+  "evt_welcome": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "welcome"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "proto": {
+     "const": 1
+    },
+    "token": {
+     "type": "string"
+    },
+    "granted": {
+     "type": "array",
+     "items": {
+      "enum": [
+       "display",
+       "input",
+       "mic",
+       "camera",
+       "imu",
+       "notify",
+       "dashboard",
+       "sound",
+       "ai"
+      ]
+     }
+    },
+    "state": {
+     "enum": [
+      "foreground",
+      "background"
+     ]
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "proto",
+    "granted"
+   ],
+   "additionalProperties": true
+  },
+  "evt_pair_pin": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "pair.pin"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "digits": {
+     "const": 6
+    },
+    "ttl_s": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "t"
+   ],
+   "additionalProperties": true
+  },
+  "evt_lifecycle": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "lifecycle"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "state": {
+     "enum": [
+      "foreground",
+      "background"
+     ]
+    },
+    "reason": {
+     "enum": [
+      "launch",
+      "home",
+      "exit",
+      "app",
+      "system",
+      "replaced"
+     ]
+    }
+   },
+   "required": [
+    "t",
+    "state"
+   ],
+   "additionalProperties": true
+  },
+  "evt_input": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "input"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "g": {
+     "enum": [
+      "tap",
+      "double",
+      "long_start",
+      "long_end",
+      "swipe_fwd",
+      "swipe_back"
+     ]
+    },
+    "pad": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 2
+    }
+   },
+   "required": [
+    "t",
+    "g"
+   ],
+   "additionalProperties": true
+  },
+  "evt_head": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "head"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "state": {
+     "enum": [
+      "up",
+      "down"
+     ]
+    }
+   },
+   "required": [
+    "t",
+    "state"
+   ],
+   "additionalProperties": true
+  },
+  "evt_list_move": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "list.move"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "index": {
+     "type": "integer"
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "index"
+   ],
+   "additionalProperties": true
+  },
+  "evt_list_select": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "list.select"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "index": {
+     "type": "integer"
+    },
+    "item": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "index"
+   ],
+   "additionalProperties": true
+  },
+  "evt_text_scroll": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "text.scroll"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    },
+    "top": {
+     "type": "integer"
+    },
+    "lines": {
+     "type": "integer"
+    },
+    "visible": {
+     "type": "integer"
+    },
+    "edge": {
+     "enum": [
+      "top",
+      "bottom",
+      null
+     ]
+    }
+   },
+   "required": [
+    "t",
+    "id",
+    "top"
+   ],
+   "additionalProperties": true
+  },
+  "evt_menu_select": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "menu.select"
+    },
+    "id": {
+     "type": "string",
+     "pattern": "^[A-Za-z0-9_-]{1,16}$"
+    }
+   },
+   "required": [
+    "t",
+    "id"
+   ],
+   "additionalProperties": true
+  },
+  "evt_mic_stopped": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "mic.stopped"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "reason": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "t"
+   ],
+   "additionalProperties": true
+  },
+  "evt_imu": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "imu"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "ax": {
+     "type": "number"
+    },
+    "ay": {
+     "type": "number"
+    },
+    "az": {
+     "type": "number"
+    }
+   },
+   "required": [
+    "t",
+    "ax",
+    "ay",
+    "az"
+   ],
+   "additionalProperties": true
+  },
+  "evt_ai_chunk": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "ai.chunk"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "req": {
+     "type": "integer"
+    },
+    "text": {
+     "type": "string"
+    }
+   },
+   "required": [
+    "t",
+    "text"
+   ],
+   "additionalProperties": true
+  },
+  "evt_device_status": {
+   "type": "object",
+   "properties": {
+    "t": {
+     "const": "device.status"
+    },
+    "id": {
+     "type": "integer"
+    },
+    "batt": {
+     "type": "integer"
+    },
+    "charging": {
+     "type": "boolean"
+    },
+    "worn": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "t"
+   ],
+   "additionalProperties": true
+  },
+  "app": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/req_hello"
+    },
+    {
+     "$ref": "#/$defs/req_pair"
+    },
+    {
+     "$ref": "#/$defs/req_app_launch"
+    },
+    {
+     "$ref": "#/$defs/req_app_exit"
+    },
+    {
+     "$ref": "#/$defs/req_display_render"
+    },
+    {
+     "$ref": "#/$defs/req_display_update"
+    },
+    {
+     "$ref": "#/$defs/req_display_clear"
+    },
+    {
+     "$ref": "#/$defs/req_device_info"
+    },
+    {
+     "$ref": "#/$defs/req_mic_start"
+    },
+    {
+     "$ref": "#/$defs/req_mic_stop"
+    },
+    {
+     "$ref": "#/$defs/req_camera_capture"
+    },
+    {
+     "$ref": "#/$defs/req_imu_start"
+    },
+    {
+     "$ref": "#/$defs/req_imu_stop"
+    },
+    {
+     "$ref": "#/$defs/req_notify"
+    },
+    {
+     "$ref": "#/$defs/req_dashboard_widget"
+    },
+    {
+     "$ref": "#/$defs/req_sound_play"
+    },
+    {
+     "$ref": "#/$defs/req_ai_ask"
+    },
+    {
+     "$ref": "#/$defs/req_ping"
+    }
+   ]
+  },
+  "device": {
+   "oneOf": [
+    {
+     "$ref": "#/$defs/evt_ok"
+    },
+    {
+     "$ref": "#/$defs/evt_err"
+    },
+    {
+     "$ref": "#/$defs/evt_welcome"
+    },
+    {
+     "$ref": "#/$defs/evt_pair_pin"
+    },
+    {
+     "$ref": "#/$defs/evt_lifecycle"
+    },
+    {
+     "$ref": "#/$defs/evt_input"
+    },
+    {
+     "$ref": "#/$defs/evt_head"
+    },
+    {
+     "$ref": "#/$defs/evt_list_move"
+    },
+    {
+     "$ref": "#/$defs/evt_list_select"
+    },
+    {
+     "$ref": "#/$defs/evt_text_scroll"
+    },
+    {
+     "$ref": "#/$defs/evt_menu_select"
+    },
+    {
+     "$ref": "#/$defs/evt_mic_stopped"
+    },
+    {
+     "$ref": "#/$defs/evt_imu"
+    },
+    {
+     "$ref": "#/$defs/evt_ai_chunk"
+    },
+    {
+     "$ref": "#/$defs/evt_device_status"
+    }
+   ]
+  }
+ },
+ "anyOf": [
+  {
+   "$ref": "#/$defs/app"
+  },
+  {
+   "$ref": "#/$defs/device"
+  }
+ ]
+}

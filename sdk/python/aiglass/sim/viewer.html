@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiGlass 시뮬레이터</title>
+<style>
+  :root { --bg:#0e1110; --panel:#171b19; --line:#26302b; --fg:#d9e6df; --dim:#7f8f87; --green:#40ff78; --accent:#2fd36a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:14px/1.45 system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  header { display:flex; align-items:center; gap:12px; padding:12px 20px; border-bottom:1px solid var(--line); }
+  header h1 { font-size:16px; margin:0; font-weight:650; letter-spacing:.2px; }
+  header .url { color:var(--dim); font-family:ui-monospace, Menlo, monospace; font-size:12px; }
+  header .dot { width:8px; height:8px; border-radius:50%; background:#c44; }
+  header .dot.on { background:var(--accent); }
+  main { display:grid; grid-template-columns: minmax(560px, 1fr) 420px; gap:0; height: calc(100vh - 49px); }
+  .stage { padding:24px; overflow:auto; }
+  .side { border-left:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .lens { position:relative; width:min(100%, 768px); aspect-ratio: 2 / 1; background:#050706; border-radius:18px;
+          box-shadow: inset 0 0 0 1px #1f2925, 0 20px 60px rgba(0,0,0,.45); display:flex; align-items:center; justify-content:center; }
+  canvas#screen { width:94%; image-rendering: pixelated; image-rendering: crisp-edges; filter: drop-shadow(0 0 3px rgba(64,255,120,.55)); }
+  .badge { position:absolute; top:10px; left:14px; font-size:12px; color:var(--dim); }
+  .led { position:absolute; top:12px; right:16px; width:10px; height:10px; border-radius:50%; background:#311; }
+  .led.on { background:#ff3b3b; box-shadow:0 0 12px #ff3b3b; }
+  .pads { display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; margin-top:18px; max-width:768px; }
+  .pad { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:10px; }
+  .pad h3 { margin:0 0 8px; font-size:12px; color:var(--dim); font-weight:600; }
+  .row { display:flex; gap:6px; flex-wrap:wrap; }
+  button { background:#212825; color:var(--fg); border:1px solid #2e3a34; border-radius:8px; padding:7px 10px; font:inherit; font-size:13px; cursor:pointer; user-select:none; }
+  button:hover { border-color:#3f5148; }
+  button:active, button.held { background:#2b3a32; border-color:var(--accent); }
+  button.sys { border-style:dashed; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:12px; max-width:768px; }
+  .bar .grp { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 10px; display:flex; gap:6px; align-items:center; }
+  .bar label { color:var(--dim); font-size:12px; }
+  kbd { font-family:ui-monospace, Menlo, monospace; font-size:11px; background:#232a27; border:1px solid #33403a; border-radius:4px; padding:0 4px; color:var(--dim); }
+  .help { color:var(--dim); font-size:12px; margin-top:14px; max-width:768px; }
+  .section { padding:12px 16px; border-bottom:1px solid var(--line); }
+  .section h2 { font-size:12px; color:var(--dim); margin:0 0 8px; font-weight:600; text-transform:uppercase; letter-spacing:.6px; }
+  .apps .app { display:flex; justify-content:space-between; gap:8px; padding:4px 0; }
+  .apps .app .n { font-weight:600; }
+  .apps .app .p { color:var(--dim); font-size:12px; }
+  .tag { font-size:11px; padding:1px 6px; border-radius:6px; background:#22302a; color:var(--green); }
+  .log { flex:1; overflow:auto; font-family:ui-monospace, Menlo, monospace; font-size:11.5px; padding:8px 16px; }
+  .log div { padding:2px 0; border-bottom:1px solid #1b2220; word-break:break-all; }
+  .log .in { color:#9bd4ff; } .log .out { color:#b9f5c9; }
+  .log .t { color:#56635c; margin-right:6px; }
+  .pin { font-size:20px; color:var(--green); font-weight:700; letter-spacing:3px; }
+  @media (max-width: 1050px) { main { grid-template-columns: 1fr; height:auto; } .side { border-left:none; border-top:1px solid var(--line); height:60vh; } }
+</style>
+</head>
+<body>
+<header>
+  <span class="dot" id="conn"></span>
+  <h1>AiGlass 시뮬레이터</h1>
+  <span class="url" id="url"></span>
+  <span style="flex:1"></span>
+  <a href="/screen.png" target="_blank" style="color:var(--dim);font-size:12px">스크린샷 PNG</a>
+</header>
+<main>
+  <section class="stage">
+    <div class="lens">
+      <span class="badge" id="state">—</span>
+      <span class="led" id="led" title="촬영 LED"></span>
+      <canvas id="screen" width="128" height="64"></canvas>
+    </div>
+
+    <div class="pads">
+      <div class="pad"><h3>앞 패드 (pad 0) · <kbd>1</kbd> 탭 · <kbd>Space</kbd> 길게</h3>
+        <div class="row"><button data-g="tap" data-pad="0">탭</button><button data-g="double" data-pad="0">두 번</button><button data-long="0">길게(누르는 동안)</button></div></div>
+      <div class="pad"><h3>가운데 패드 (pad 1) · <kbd>2</kbd></h3>
+        <div class="row"><button data-g="tap" data-pad="1">탭</button><button data-g="double" data-pad="1">두 번</button><button data-long="1">길게</button></div></div>
+      <div class="pad"><h3>뒤 패드 (pad 2) · <kbd>3</kbd> · 시스템 예약</h3>
+        <div class="row"><button data-g="tap" data-pad="2">탭</button><button class="sys" data-g="double" data-pad="2" title="앱 메뉴 (M)">두 번 = 앱 메뉴</button><button class="sys" data-long="2" title="홈 (H)">길게 = 홈</button></div></div>
+    </div>
+
+    <div class="bar">
+      <div class="grp"><label>스와이프</label><button data-g="swipe_back">◀ 뒤로 <kbd>←</kbd></button><button data-g="swipe_fwd">앞으로 ▶ <kbd>→</kbd></button></div>
+      <div class="grp"><label>고개</label><button data-head="up">들기 <kbd>↑</kbd></button><button data-head="down">내리기 <kbd>↓</kbd></button></div>
+      <div class="grp"><label>마이크</label><button id="micbtn">PC 마이크 사용</button></div>
+      <div class="grp"><label>배터리</label><input id="batt" type="range" min="0" max="100" value="87" style="width:90px"><span id="battv">87%</span></div>
+    </div>
+    <p class="help">
+      <kbd>Shift</kbd>+<kbd>1/2/3</kbd> 두 번 탭 · <kbd>H</kbd> 홈 · <kbd>M</kbd> 앱 메뉴 · 대시보드에서 앞으로 밀기 = 앱 목록.
+      앱 화면은 실제 안경 펌웨어와 픽셀 단위로 같고, 대시보드·알림·페어링 화면은 근사치입니다.
+    </p>
+  </section>
+
+  <aside class="side">
+    <div class="section" id="pairbox" style="display:none"><h2>페어링 요청</h2><div id="pairtxt"></div></div>
+    <div class="section"><h2>연결된 앱</h2><div class="apps" id="apps"><span style="color:var(--dim)">없음 — 앱에서 위 주소로 연결하세요</span></div></div>
+    <div class="section" style="border-bottom:none;padding-bottom:4px;display:flex;justify-content:space-between;align-items:center">
+      <h2 style="margin:0">프로토콜 로그</h2><button id="clearlog" style="padding:2px 8px;font-size:12px">지우기</button></div>
+    <div class="log" id="log"></div>
+  </aside>
+</main>
+
+<script>
+const cv = document.getElementById('screen'), cx = cv.getContext('2d');
+const img = cx.createImageData(128, 64);
+let ws, audio;
+const $ = (id) => document.getElementById(id);
+
+function connect() {
+  ws = new WebSocket(`ws://${location.host}/viewer`);
+  ws.binaryType = 'arraybuffer';
+  ws.onopen = () => $('conn').classList.add('on');
+  ws.onclose = () => { $('conn').classList.remove('on'); setTimeout(connect, 1000); };
+  ws.onmessage = (e) => {
+    const m = JSON.parse(e.data);
+    if (m.type === 'hello') { $('url').textContent = '앱 연결: ' + m.url; m.log.forEach(addLog); }
+    if (m.type === 'log') addLog(m.entry);
+    if (m.type === 'frame') { draw(m.fb); snap(m.snap); if (m.sound) beep(m.sound); if (m.led) flashLed(); }
+  };
+}
+function send(o) { if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+function gesture(g, pad) { send({ type: 'gesture', g, pad: pad ?? 0 }); }
+
+function draw(b64) {
+  const bin = atob(b64);
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 128; x++) {
+    const on = bin.charCodeAt(y * 16 + (x >> 3)) & (0x80 >> (x & 7));
+    const i = (y * 128 + x) * 4;
+    img.data[i] = on ? 64 : 6; img.data[i + 1] = on ? 255 : 9; img.data[i + 2] = on ? 120 : 8; img.data[i + 3] = 255;
+  }
+  cx.putImageData(img, 0, 0);
+}
+const STATE_KO = { off: '화면 꺼짐', dashboard: '대시보드', launcher: '앱 목록', app: '앱', appmenu: '앱 메뉴' };
+function snap(s) {
+  const fg = s.apps.find(a => a.fg);
+  $('state').textContent = (STATE_KO[s.state] || s.state) + (fg ? ` · ${fg.name}` : '') + (s.asleep ? ' (자동 꺼짐)' : '') + (s.mic ? ' · 🎤 녹음 중' : '');
+  const box = $('apps');
+  box.innerHTML = s.apps.length ? '' : '<span style="color:var(--dim)">없음 — 앱에서 위 주소로 연결하세요</span>';
+  for (const a of s.apps) {
+    const d = document.createElement('div'); d.className = 'app';
+    d.innerHTML = `<div><div class="n"></div><div class="p"></div></div><div>${a.fg ? '<span class="tag">화면 사용 중</span>' : ''}</div>`;
+    d.querySelector('.n').textContent = a.name + (a.authed ? '' : ' (페어링 대기)');
+    d.querySelector('.p').textContent = `${a.id} · ${a.perms.join(', ')}` + (a.widget ? ` · 위젯 "${a.widget}"` : '');
+    box.appendChild(d);
+  }
+  if (s.pairing) { $('pairbox').style.display = ''; $('pairtxt').innerHTML = `<div>'${esc(s.pairing.app)}' 앱이 연결하려고 합니다</div><div class="pin">${s.pairing.pin}</div><div style="color:var(--dim);font-size:12px">앱에 이 PIN을 입력하세요 · 거절 = 아무 패드 두 번 탭</div>`; }
+  else $('pairbox').style.display = 'none';
+  $('micbtn').classList.toggle('held', s.viewer_mic);
+}
+function esc(s) { return s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function addLog(e) {
+  const d = document.createElement('div'); d.className = e.dir === '←' ? 'in' : 'out';
+  d.innerHTML = `<span class="t"></span>`; d.querySelector('.t').textContent = `${e.t} ${e.dir === '←' ? e.app + ' →' : '→ ' + e.app}`;
+  d.appendChild(document.createTextNode(e.msg));
+  const log = $('log'); const stick = log.scrollTop + log.clientHeight >= log.scrollHeight - 30;
+  log.appendChild(d); while (log.children.length > 400) log.removeChild(log.firstChild);
+  if (stick) log.scrollTop = log.scrollHeight;
+}
+$('clearlog').onclick = () => $('log').innerHTML = '';
+
+function beep(name) {
+  audio = audio || new AudioContext();
+  const tones = { start: [660, .08], ok: [880, .1], error: [220, .25], tick: [1200, .03], shutter: [2000, .05] }[name] || [500, .1];
+  const o = audio.createOscillator(), g = audio.createGain();
+  o.frequency.value = tones[0]; g.gain.value = .06; o.connect(g).connect(audio.destination);
+  o.start(); o.stop(audio.currentTime + tones[1]);
+}
+function flashLed() { $('led').classList.add('on'); setTimeout(() => $('led').classList.remove('on'), 900); }
+
+document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => gesture(b.dataset.g, +(b.dataset.pad || 0)));
+document.querySelectorAll('[data-head]').forEach(b => b.onclick = () => send({ type: 'head', state: b.dataset.head }));
+document.querySelectorAll('[data-long]').forEach(b => {
+  const pad = +b.dataset.long; let held = false;
+  const down = (e) => { e.preventDefault(); if (held) return; held = true; b.classList.add('held'); gesture('long_start', pad); };
+  const up = () => { if (!held) return; held = false; b.classList.remove('held'); gesture('long_end', pad); };
+  b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up);
+});
+$('batt').oninput = (e) => { $('battv').textContent = e.target.value + '%'; send({ type: 'battery', value: +e.target.value }); };
+
+let spaceHeld = false;
+addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT' || e.repeat && e.code !== 'Space') return;
+  if (e.code === 'Space') { e.preventDefault(); if (!spaceHeld) { spaceHeld = true; gesture('long_start', 0); } return; }
+  const k = e.key.toLowerCase();
+  if (e.code.startsWith('Digit') && '123'.includes(e.code.slice(5))) gesture(e.shiftKey ? 'double' : 'tap', +e.code.slice(5) - 1);
+  else if (k === 'arrowright') gesture('swipe_fwd');
+  else if (k === 'arrowleft') gesture('swipe_back');
+  else if (k === 'arrowup') send({ type: 'head', state: 'up' });
+  else if (k === 'arrowdown') send({ type: 'head', state: 'down' });
+  else if (k === 'h') { gesture('long_start', 2); setTimeout(() => gesture('long_end', 2), 50); }
+  else if (k === 'm') gesture('double', 2);
+  else return;
+  e.preventDefault();
+});
+addEventListener('keyup', (e) => { if (e.code === 'Space' && spaceHeld) { spaceHeld = false; gesture('long_end', 0); } });
+
+// PC 마이크 → 16 kHz PCM16 → 시뮬레이터 (앱이 mic.start 하면 이 소리가 감)
+let micOn = false, micCtx, micNode, micStream;
+$('micbtn').onclick = async () => {
+  if (micOn) {
+    micOn = false; send({ type: 'mic', on: false });
+    micNode && micNode.disconnect(); micStream && micStream.getTracks().forEach(t => t.stop()); micCtx && micCtx.close();
+    return;
+  }
+  try {
+    micStream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: true, noiseSuppression: true } });
+    micCtx = new AudioContext({ sampleRate: 16000 });
+    const src = micCtx.createMediaStreamSource(micStream);
+    micNode = micCtx.createScriptProcessor(1024, 1, 1);
+    micNode.onaudioprocess = (ev) => {
+      const f = ev.inputBuffer.getChannelData(0), out = new Int16Array(f.length);
+      for (let i = 0; i < f.length; i++) out[i] = Math.max(-1, Math.min(1, f[i])) * 32767;
+      if (ws.readyState === 1) ws.send(out.buffer);
+    };
+    src.connect(micNode); micNode.connect(micCtx.destination);
+    micOn = true; send({ type: 'mic', on: true });
+  } catch (err) { $('micbtn').textContent = '마이크 불가: ' + err.name; console.warn(err); }
+};
+connect();
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiGlass 에뮬레이터 (베타)</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header>
+  <h1>AiGlass 에뮬레이터 <span class="beta">베타</span></h1>
+  <div class="status"><span id="st-badge">로딩 중</span><span id="fake-badge" class="badge warn" hidden>가짜 AI</span><span id="sdk-badge" class="badge" hidden>SDK 연결됨</span></div>
+</header>
+
+<main>
+  <section class="view">
+    <div class="lens-row" id="lens-row">
+      <div class="lens"><div class="lens-label">왼눈</div><canvas id="eyeL" width="512" height="256"></canvas></div>
+      <div class="lens"><div class="lens-label">오른눈</div><canvas id="eyeR" width="512" height="256"></canvas></div>
+    </div>
+    <div class="fused-wrap" id="fused-wrap" hidden>
+      <div class="lens-label">겹쳐 보기 (양안 정렬 확인용)</div>
+      <canvas id="fused" width="512" height="256"></canvas>
+    </div>
+    <div class="view-opts">
+      <label><input type="checkbox" id="opt-fused"> 겹쳐 보기</label>
+      <button id="btn-shot">화면 PNG 저장</button>
+    </div>
+
+    <div class="temple">
+      <div class="temple-title">오른쪽 안경다리 터치바 <small>(누르기 = 탭, 빠르게 두 번 = 두 번 탭, 0.45초 이상 = 길게, 끌기 = 밀기)</small></div>
+      <div class="touchbar" id="touchbar">
+        <div class="pad" data-pad="0">앞<small>길게: 질문</small></div>
+        <div class="pad" data-pad="1">가운데</div>
+        <div class="pad" data-pad="2">뒤 (귀 쪽)<small>길게: 메모 / 홈</small></div>
+      </div>
+      <div class="head-row">
+        <button id="btn-headup" class="hold">고개 들기 (누르고 있기)</button>
+        <label><input type="checkbox" id="chk-worn" checked> 착용 중</label>
+        <span id="mic-meter" class="meter"><span></span></span>
+      </div>
+    </div>
+
+    <details class="keys" open>
+      <summary>키보드</summary>
+      <table>
+        <tr><td><kbd>Space</kbd> 누르고 있기</td><td>앞 패드 길게 = 말로 질문 (떼면 전송)</td></tr>
+        <tr><td><kbd>N</kbd> 누르고 있기</td><td>뒤 패드 길게 = 빠른 메모 / 앱 화면에서 홈</td></tr>
+        <tr><td><kbd>T</kbd> / <kbd>D</kbd></td><td>탭 / 두 번 탭 (꺼짐·대시보드에서 두 번 탭 = 사진 질문)</td></tr>
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>밀기 (메뉴 열기, 메뉴 이동, 답 쪽 넘기기)</td></tr>
+        <tr><td><kbd>↑</kbd> 누르고 있기</td><td>고개 들기 (떼면 숙이기)</td></tr>
+        <tr><td><kbd>B</kbd> (뒤 패드) + <kbd>D</kbd></td><td>뒤 패드 두 번 탭 (SDK 앱 메뉴): B를 누른 채 D</td></tr>
+      </table>
+    </details>
+  </section>
+
+  <aside>
+    <details open>
+      <summary>AI 설정</summary>
+      <p class="note">키는 이 브라우저(localStorage)에만 저장되고, Anthropic·OpenAI 서버로만 직접 보내요.</p>
+      <label>Anthropic API 키 <input type="password" id="cfg-ai.key" autocomplete="off" placeholder="sk-ant-…"></label>
+      <label>OpenAI API 키 (음성인식) <input type="password" id="cfg-stt.key" autocomplete="off" placeholder="sk-…"></label>
+      <div class="row">
+        <label>모델 <input id="cfg-ai.model" placeholder="claude-opus-5-5"></label>
+        <label>effort <select id="cfg-ai.effort"><option>low</option><option>medium</option><option>high</option></select></label>
+      </div>
+      <div class="row">
+        <label>음성인식 언어 <input id="cfg-stt.lang" placeholder="ko"></label>
+        <label>답 읽어 주기 <select id="cfg-tts.provider"><option value="none">끔 (기본)</option><option value="browser">브라우저 음성</option></select></label>
+      </div>
+      <label><input type="checkbox" id="opt-fake"> 가짜 AI로 시험 (키 없이, 네트워크 안 씀)</label>
+      <label>가짜 음성인식 문장 <input id="fake-say" value="오늘 날씨 어때?"></label>
+    </details>
+
+    <details open>
+      <summary>카메라 · 마이크</summary>
+      <video id="cam" autoplay playsinline muted></video>
+      <div class="row">
+        <button id="btn-cam">웹캠 켜기</button>
+        <label><input type="checkbox" id="opt-testphoto"> 웹캠 대신 테스트 사진</label>
+      </div>
+      <p class="note">촬영할 때 화면 테두리가 깜박여요 (안경의 촬영 LED 역할).</p>
+    </details>
+
+    <details open>
+      <summary>기기 상태</summary>
+      <label><input type="checkbox" id="chk-wifi" checked> Wi-Fi 연결</label>
+      <label>배터리 <input type="range" id="rng-batt" min="0" max="100" value="76"> <span id="batt-val">76%</span></label>
+      <label><input type="checkbox" id="chk-est"> 배터리 게이지 없음 (추정값 "~" 표시)</label>
+      <label><input type="checkbox" id="chk-charging"> 충전 중</label>
+      <label>칩 온도 <input type="range" id="rng-temp" min="25" max="90" value="41"> <span id="temp-val">41°C</span></label>
+      <div class="row">
+        <button id="btn-ota">업데이트 알림 보내기</button>
+        <button id="btn-poweroff">전원 끄기 요청</button>
+        <button id="btn-reset">처음부터 (재부팅)</button>
+      </div>
+    </details>
+
+    <details>
+      <summary>SDK 앱 연결 (AiGlass Hub)</summary>
+      <p class="note">WS5 개발 서버를 켜 두면 SDK 앱이 이 에뮬레이터 화면에서 돌아가요.</p>
+      <label>서버 주소 <input id="sdk-url" value="ws://localhost:8765/glass"></label>
+      <button id="btn-sdk">연결</button>
+    </details>
+
+    <details open>
+      <summary>기록</summary>
+      <div id="qa"></div>
+      <pre id="log"></pre>
+    </details>
+  </aside>
+</main>
+
+<div id="off-overlay" hidden>
+  <div>전원이 꺼졌어요<br><button id="btn-poweron">전원 켜기</button></div>
+</div>
+<script src="emu.js"></script>
+</body>
+</html>

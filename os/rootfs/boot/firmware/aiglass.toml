@@ -1,0 +1,51 @@
+# AiGlass 설정 파일 — SD카드를 PC에 꽂고 이 파일(bootfs/aiglass.toml)을 메모장으로 편집하세요.
+# 주의: 이 파티션은 FAT라서 API 키가 평문으로 저장됩니다. SD카드를 남에게 주지 마세요.
+# 수정 후 안경을 다시 켜면 Wi-Fi 설정이 자동으로 적용됩니다.
+
+[wifi]
+country = "KR"
+ssid = "MyPhoneHotspot"
+password = "********"
+# 여러 개 필요하면 아래 주석을 풀어서 추가 (위의 ssid가 가장 우선)
+# [[wifi.networks]]
+# ssid = "HomeWiFi"
+# password = "home-password"
+# hidden = false            # 숨김 SSID면 true
+
+[ai]
+anthropic_api_key = "sk-ant-..."
+model = "claude-opus-5-5"
+effort = "low"              # 안경은 응답속도 우선
+language = "ko"
+system_prompt = ""          # 비우면 기본 프롬프트
+
+[stt]
+provider = "openai"          # "openai" | "google" | "vosk"(오프라인)
+api_key = ""
+
+[tts]
+provider = "espeak"          # "espeak"(오프라인) | "openai" | "google"
+api_key = ""
+voice = ""
+
+[display]
+mode = "binocular"           # "binocular" | "left" | "right" (단안)
+brightness = 128             # SSD1306 contrast 0~255, 상한 200 (눈 보호)
+
+[display.left]
+rotate = 0                   # 0/180 (포드 장착 방향)
+mirror = true                # 하프미러 반사 때문에 좌우반전
+offset_x = 0                 # 양안 정렬용 픽셀 이동 (-8 ~ 8)
+offset_y = 0
+
+[display.right]
+rotate = 0
+mirror = true
+offset_x = 0
+offset_y = 0
+
+[audio]
+volume = 60                  # 0~100, 상한 80
+
+[power]
+auto_off_minutes = 30

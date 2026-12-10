@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiGlass 하드웨어 에뮬레이터</title>
+<style>
+:root{--bg:#0d1014;--card:#161b21;--line:#273039;--txt:#d8e0e8;--dim:#8a96a3;--g:#46ff7a;--acc:#4aa3ff;--red:#ff4d4d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+header{display:flex;gap:12px;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line)}
+header h1{font-size:17px;margin:0}header .s{color:var(--dim);font-size:12px}#conn{margin-left:auto;font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:14px;padding:14px 18px;max-width:1280px;margin:auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.card h2{font-size:13px;margin:0 0 10px;color:var(--dim);font-weight:600;letter-spacing:.02em}
+.eyes{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.eye{text-align:center}.eye canvas{width:384px;height:192px;max-width:44vw;background:#000;border-radius:10px;border:2px solid #222;image-rendering:pixelated}
+.eye .lb{font-size:12px;color:var(--dim);margin-top:4px}
+.ind{display:flex;gap:16px;justify-content:center;margin-top:10px;font-size:12px;color:var(--dim)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#333;margin-right:5px;vertical-align:-1px}
+.dot.on.red{background:var(--red);box-shadow:0 0 8px var(--red)}.dot.on.g{background:var(--g);box-shadow:0 0 8px var(--g)}.dot.on.b{background:var(--acc);box-shadow:0 0 8px var(--acc)}
+.temple{display:flex;align-items:center;gap:6px;margin:6px 0 10px;user-select:none;touch-action:none}
+.temple .end{color:var(--dim);font-size:11px;width:44px;text-align:center}
+.pad{flex:1;height:54px;border-radius:10px;background:#20272f;border:1px solid #33404c;display:flex;align-items:center;justify-content:center;color:var(--dim);cursor:pointer;font-size:12px}
+.pad.on{background:#1f4d33;border-color:var(--g);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+button{background:#22303c;color:var(--txt);border:1px solid #33404c;border-radius:8px;padding:7px 11px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--acc)}button.pri{background:#1d4a7a;border-color:#2c6bb0}button.hot{background:#5a1f1f;border-color:#8a2f2f}
+button.held{background:#1f4d33;border-color:var(--g)}
+label{display:flex;gap:8px;align-items:center}input[type=range]{flex:1}
+.kv{display:grid;grid-template-columns:96px 1fr 52px;gap:8px;align-items:center;margin:7px 0}
+.kv span:last-child{text-align:right;color:var(--dim);font-variant-numeric:tabular-nums}
+.hint{color:var(--dim);font-size:12px}kbd{background:#222b34;border:1px solid #3a4652;border-radius:4px;padding:0 5px;font-size:11px}
+video,#snap{width:100%;border-radius:8px;background:#000;margin-top:6px;display:none}
+#off{position:fixed;inset:0;background:rgba(0,0,0,.82);display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;z-index:5}
+#off p{color:var(--dim);margin:0}a{color:var(--acc)}
+</style></head><body>
+<header><h1>AiGlass 하드웨어 에뮬레이터</h1><span class="s" id="fw">-</span><span id="conn" class="s">연결 중…</span></header>
+<main>
+<section>
+  <div class="card"><h2>디스플레이 (SSD1306 128×64 × 2)</h2>
+    <div class="eyes">
+      <div class="eye"><canvas id="eyeL" width="128" height="64"></canvas><div class="lb">왼쪽 눈 <span id="lstat"></span></div></div>
+      <div class="eye"><canvas id="eyeR" width="128" height="64"></canvas><div class="lb">오른쪽 눈 <span id="rstat"></span></div></div>
+    </div>
+    <div class="ind">
+      <span><i class="dot red" id="led"></i>촬영 LED</span><span><i class="dot g" id="mic"></i>마이크</span>
+      <span><i class="dot b" id="spk"></i>스피커</span><span id="bright">밝기 -</span>
+    </div>
+    <div class="row" style="justify-content:center;margin-top:10px">
+      <label><input type="checkbox" id="optics" checked> 착용자 시점 (반사경 거친 상)</label>
+      <label><input type="checkbox" id="glow" checked> 발광 효과</label>
+    </div>
+  </div>
+  <div class="card"><h2>터치패드 (오른쪽 다리, 앞 → 뒤)</h2>
+    <div class="temple" id="temple"><span class="end">앞(렌즈)</span>
+      <div class="pad" data-p="0">T1</div><div class="pad" data-p="1">T2</div><div class="pad" data-p="2">T3</div>
+      <span class="end">뒤(귀)</span></div>
+    <div class="row">
+      <button data-g="tap">탭</button><button data-g="double">더블탭</button>
+      <button data-g="swipe_fwd">앞→뒤 스와이프</button><button data-g="swipe_back">뒤→앞 스와이프</button>
+      <button id="talk" class="pri">누르고 말하기 (길게)</button>
+    </div>
+    <div class="hint">패드를 직접 누르고 끌어도 됩니다(실제 손가락과 같은 신호). 단축키: <kbd>Space</kbd> 길게 누르기/말하기 · <kbd>T</kbd> 탭 · <kbd>D</kbd> 더블탭 · <kbd>→</kbd>/<kbd>←</kbd> 스와이프 · <kbd>↑</kbd>/<kbd>↓</kbd> 고개</div>
+  </div>
+  <div class="card"><h2>머리 움직임 (LIS2DH12)</h2>
+    <div class="kv"><span>고개 각도</span><input type="range" id="pitch" min="-45" max="45" value="0"><span id="pitchv">0°</span></div>
+    <div class="row"><button id="lookup">고개 들기 (2초)</button><label><input type="checkbox" id="worn" checked> 착용 중 (미세한 움직임)</label></div>
+    <div class="hint">착용을 끄면 가속도계가 완전히 정지해 60초 뒤 "벗음"으로 판단합니다.</div>
+  </div>
+</section>
+<aside>
+  <div class="card"><h2>전원 · 배터리 (MAX17048 / BQ25186)</h2>
+    <div class="kv"><span>배터리</span><input type="range" id="batt" min="0" max="100" value="82"><span id="battv">-</span></div>
+    <div class="row"><label><input type="checkbox" id="usb"> USB-C 연결(충전)</label><label><input type="checkbox" id="drain" checked> 실시간 방전</label></div>
+    <div class="kv"><span>칩 온도</span><input type="range" id="temp" min="20" max="90" value="41"><span id="tempv">-</span></div>
+    <div class="row"><button id="pwr">전원 버튼</button><button id="rst" class="hot">리셋</button></div>
+  </div>
+  <div class="card"><h2>마이크 · 스피커</h2>
+    <div class="row"><button id="micperm">PC 마이크 쓰기</button><button id="sound" class="pri">소리 켜기</button></div>
+    <div class="row"><label>WAV/음성 파일로 말하기 <input type="file" id="wav" accept="audio/*" style="max-width:150px"></label></div>
+    <div class="hint" id="audhint">마이크 권한이 없으면 무음이 들어갑니다. 브라우저는 클릭 전에는 소리를 낼 수 없습니다.</div>
+  </div>
+  <div class="card"><h2>카메라 (OV5640)</h2>
+    <div class="row"><button id="cam">웹캠 쓰기</button><label>사진 파일 <input type="file" id="photo" accept="image/*" style="max-width:150px"></label></div>
+    <video id="vid" autoplay muted playsinline></video><img id="snap" alt="">
+    <div class="hint" id="camhint">웹캠도 사진도 없으면 내장 테스트 카드가 찍힙니다.</div>
+  </div>
+  <div class="card"><h2>안경 설정 페이지</h2>
+    <div class="hint">기기 자체 웹 서버: <a id="cfg" target="_blank">열기</a> (첫 부팅 설정 모드에서는 PIN 없이 열림)</div>
+  </div>
+</aside>
+</main>
+<div id="off"><h1>전원 꺼짐 (쉽 모드)</h1><p>전원 버튼을 누르거나 USB를 꽂으면 다시 켜집니다.</p><button id="pwr2" class="pri">전원 버튼</button></div>
+<script>
+const $=id=>document.getElementById(id);
+const post=(u,b,t)=>fetch(u,{method:'POST',body:typeof b==='string'||b instanceof Blob||b instanceof ArrayBuffer?b:JSON.stringify(b),headers:t?{'Content-Type':t}:{}}).catch(()=>{});
+const input=o=>post('/hw/input',o,'application/json');
+$('cfg').href=location.protocol+'//'+location.hostname+':8080/';$('cfg').textContent=$('cfg').href;
+/* ---------- display */
+const cv=[$('eyeL'),$('eyeR')].map(c=>c.getContext('2d'));
+let lastSeq=-1,hdr={},state={};
+function draw(buf){
+  const d=new DataView(buf),fl=d.getUint8(4),br=d.getUint8(5);
+  hdr={seq:d.getUint32(0,true),on:fl&1,en:[fl>>1&1,fl>>2&1],led:fl>>3&1,mic:fl>>4&1,off:fl>>5&1,br,spk:d.getUint16(6,true),cam:d.getUint32(8,true)};
+  const glow=$('glow').checked,opt=$('optics').checked,lvl=hdr.on?0.35+0.65*br/200:0;
+  for(let e=0;e<2;e++){
+    const c=cv[e],img=c.createImageData(128,64),ram=new Uint8Array(buf,16+e*1024,1024);
+    const flip=opt&&e===0; /* left pod optics reflect horizontally (spec v1.7) */
+    for(let y=0;y<64;y++)for(let x=0;x<128;x++){
+      const on=hdr.on&&hdr.en[e]&&(ram[(y>>3)*128+x]>>(y&7)&1);
+      const px=flip?127-x:x,i=(y*128+px)*4;
+      img.data[i]=on?70*lvl:0;img.data[i+1]=on?255*lvl:0;img.data[i+2]=on?122*lvl:0;img.data[i+3]=255;}
+    c.putImageData(img,0,0);
+    c.canvas.style.boxShadow=glow&&hdr.on?'0 0 18px rgba(70,255,122,'+(0.25*lvl)+')':'none';
+  }
+  $('lstat').textContent=hdr.en[0]?'':'(꺼짐)';$('rstat').textContent=hdr.en[1]?'':'(꺼짐)';
+  $('led').classList.toggle('on',!!hdr.led);$('mic').classList.toggle('on',!!hdr.mic);$('spk').classList.toggle('on',hdr.spk>0);
+  $('bright').textContent=hdr.on?'밝기 '+Math.round(br/2)+'%':'화면 꺼짐';
+  $('off').style.display=hdr.off?'flex':'none';
+  if(hdr.spk>0)pullSpk();
+  if(hdr.cam!==lastCam){lastCam=hdr.cam;if(camStream&&lastCam>0)sendWebcam();}
+  if(hdr.mic&&!micWasOn)micOn();micWasOn=!!hdr.mic;
+}
+let fails=0;
+async function frameLoop(){
+  for(;;){
+    try{const r=await fetch('/hw/frame',{cache:'no-store'});draw(await r.arrayBuffer());
+      if(fails){fails=0;}$('conn').textContent='● 연결됨';$('conn').style.color='var(--g)';}
+    catch(e){fails++;$('conn').textContent='● 펌웨어 응답 없음 (부팅/리셋 중?)';$('conn').style.color='var(--red)';await sleep(500);}
+    await sleep(60);
+  }
+}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function stateLoop(){
+  for(;;){
+    try{state=await (await fetch('/hw/state',{cache:'no-store'})).json();
+      $('fw').textContent=state.board+' · AiGlass OS '+state.fw+' · 가동 '+state.uptime_s+'s';
+      $('battv').textContent=state.batt.toFixed(0)+'%';if(!dragging.batt)$('batt').value=state.batt;
+      $('tempv').textContent=state.temp.toFixed(0)+'°C';
+      $('usb').checked=state.usb;$('camhint').textContent=state.cam_live?'웹캠 연결됨: 촬영 순간의 화면이 전송됩니다.':$('camhint').textContent;
+    }catch(e){}
+    await sleep(700);
+  }
+}
+/* ---------- touch */
+let rawMask=0,keyMask=0,talkMask=0;
+const sendTouch=()=>input({touch:rawMask|keyMask|talkMask});
+const pads=[...document.querySelectorAll('.pad')];
+function setPadsUI(m){pads.forEach(p=>p.classList.toggle('on',!!(m>>p.dataset.p&1)));}
+let pointerDown=false;
+function padAt(x,y){const el=document.elementFromPoint(x,y);return el&&el.dataset&&el.dataset.p!==undefined?+el.dataset.p:-1;}
+$('temple').addEventListener('pointerdown',e=>{pointerDown=true;$('temple').setPointerCapture(e.pointerId);const p=padAt(e.clientX,e.clientY);rawMask=p<0?0:1<<p;setPadsUI(rawMask);sendTouch();});
+$('temple').addEventListener('pointermove',e=>{if(!pointerDown)return;const p=padAt(e.clientX,e.clientY);const m=p<0?rawMask:1<<p;if(m!==rawMask){rawMask=m;setPadsUI(rawMask);sendTouch();}});
+const up=()=>{if(!pointerDown)return;pointerDown=false;rawMask=0;setPadsUI(0);sendTouch();};
+$('temple').addEventListener('pointerup',up);$('temple').addEventListener('pointercancel',up);
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>input({gesture:b.dataset.g,pad:0}));
+function talk(on){talkMask=on?1:0;$('talk').classList.toggle('held',on);setPadsUI(talkMask|rawMask|keyMask);sendTouch();}
+$('talk').addEventListener('pointerdown',e=>{e.preventDefault();talk(true);});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>$('talk').addEventListener(ev,()=>{if(talkMask)talk(false);}));
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'&&e.target.type!=='range')return;
+  if(e.repeat)return;
+  if(e.code==='Space'){e.preventDefault();keyMask=1;setPadsUI(1);sendTouch();}
+  else if(e.key==='t'||e.key==='T')input({gesture:'tap'});
+  else if(e.key==='d'||e.key==='D')input({gesture:'double'});
+  else if(e.key==='ArrowRight'){e.preventDefault();input({gesture:'swipe_fwd'});}
+  else if(e.key==='ArrowLeft'){e.preventDefault();input({gesture:'swipe_back'});}
+  else if(e.key==='ArrowUp'){e.preventDefault();setPitch(+$('pitch').value+10);}
+  else if(e.key==='ArrowDown'){e.preventDefault();setPitch(+$('pitch').value-10);}
+});
+document.addEventListener('keyup',e=>{if(e.code==='Space'){keyMask=0;setPadsUI(rawMask|talkMask);sendTouch();}});
+/* ---------- head / power */
+const dragging={};
+function setPitch(v){v=Math.max(-45,Math.min(45,v));$('pitch').value=v;$('pitchv').textContent=v+'°';input({pitch:v});}
+$('pitch').oninput=e=>setPitch(+e.target.value);
+$('lookup').onclick=async()=>{const p0=+$('pitch').value;setPitch(p0+30);await sleep(2000);setPitch(p0);};
+$('worn').onchange=e=>input({worn:e.target.checked});
+$('batt').addEventListener('pointerdown',()=>dragging.batt=1);$('batt').addEventListener('pointerup',()=>dragging.batt=0);
+$('batt').onchange=e=>input({batt:+e.target.value});$('batt').oninput=e=>$('battv').textContent=e.target.value+'%';
+$('usb').onchange=e=>input({usb:e.target.checked});$('drain').onchange=e=>input({drain:e.target.checked});
+$('temp').oninput=e=>{$('tempv').textContent=e.target.value+'°C';};$('temp').onchange=e=>input({temp:+e.target.value});
+$('pwr').onclick=$('pwr2').onclick=()=>post('/hw/power',{action:'press'},'application/json');
+$('rst').onclick=()=>post('/hw/power',{action:'reset'},'application/json');
+/* ---------- speaker */
+let actx=null,spkT=0,pulling=false;
+function ensureCtx(){if(!actx){actx=new (window.AudioContext||window.webkitAudioContext)({sampleRate:16000});}if(actx.state==='suspended')actx.resume();return actx;}
+$('sound').onclick=()=>{ensureCtx();$('sound').textContent='소리 켜짐';$('sound').disabled=true;};
+async function pullSpk(){
+  if(pulling)return;pulling=true;
+  try{const b=await (await fetch('/hw/spk',{cache:'no-store'})).arrayBuffer();
+    if(actx&&b.byteLength>1){const s=new Int16Array(b),ab=actx.createBuffer(1,s.length,16000),ch=ab.getChannelData(0);
+      for(let i=0;i<s.length;i++)ch[i]=s[i]/32768;const n=actx.createBufferSource();n.buffer=ab;n.connect(actx.destination);
+      spkT=Math.max(spkT,actx.currentTime+0.05);n.start(spkT);spkT+=ab.duration;}}catch(e){}
+  pulling=false;
+}
+/* ---------- microphone */
+let micStream=null,micNode=null,micWasOn=false,micQ=[],micSending=false,fileFeeding=false;
+$('micperm').onclick=async()=>{
+  try{ensureCtx();micStream=await navigator.mediaDevices.getUserMedia({audio:{channelCount:1,echoCancellation:true,noiseSuppression:true}});
+    const src=actx.createMediaStreamSource(micStream);micNode=actx.createScriptProcessor(2048,1,1);
+    micNode.onaudioprocess=ev=>{if(!hdr.mic||fileFeeding)return;const f=ev.inputBuffer.getChannelData(0),s=new Int16Array(f.length);
+      for(let i=0;i<f.length;i++)s[i]=Math.max(-32768,Math.min(32767,f[i]*32767));micQ.push(s);flushMic();};
+    src.connect(micNode);micNode.connect(actx.destination);
+    $('micperm').textContent='PC 마이크 사용 중';$('micperm').disabled=true;$('audhint').textContent='안경이 마이크를 켜면(녹음 중) PC 마이크 소리가 들어갑니다.';
+  }catch(e){$('audhint').textContent='마이크 권한 실패: '+e.message+' (localhost 또는 https에서만 됩니다)';}
+};
+function micOn(){micQ=[];}
+async function flushMic(){
+  if(micSending||!micQ.length)return;micSending=true;
+  const n=micQ.reduce((a,b)=>a+b.length,0),all=new Int16Array(n);let o=0;for(const q of micQ){all.set(q,o);o+=q.length;}micQ=[];
+  await post('/hw/mic',all.buffer,'application/octet-stream');micSending=false;if(micQ.length)flushMic();
+}
+$('wav').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;ensureCtx();
+  try{const dec=await actx.decodeAudioData(await f.arrayBuffer());
+    const off=new OfflineAudioContext(1,Math.ceil(dec.duration*16000),16000),s=off.createBufferSource();s.buffer=dec;s.connect(off.destination);s.start();
+    const pcm=(await off.startRendering()).getChannelData(0),i16=new Int16Array(pcm.length);for(let i=0;i<pcm.length;i++)i16[i]=Math.max(-32768,Math.min(32767,pcm[i]*32767));
+    $('audhint').textContent='파일 재생: 패드를 길게 누르고 '+dec.duration.toFixed(1)+'초 동안 말합니다…';
+    fileFeeding=true;talk(true);
+    for(let w=0;w<40&&!hdr.mic;w++)await sleep(50);           /* wait for the firmware to open the mic */
+    const step=1600;for(let o=0;o<i16.length;o+=step){await post('/hw/mic',i16.slice(o,o+step).buffer,'application/octet-stream');await sleep(95);}
+    await sleep(250);talk(false);fileFeeding=false;$('audhint').textContent='파일 전송 끝.';
+  }catch(err){fileFeeding=false;talk(false);$('audhint').textContent='오디오 파일을 읽지 못했습니다: '+err.message;}
+  e.target.value='';
+};
+/* ---------- camera */
+let camStream=null,lastCam=-1;
+$('cam').onclick=async()=>{
+  try{camStream=await navigator.mediaDevices.getUserMedia({video:{width:1024,height:768}});$('vid').srcObject=camStream;$('vid').style.display='block';
+    input({cam_live:true});$('cam').textContent='웹캠 연결됨';$('cam').disabled=true;$('camhint').textContent='웹캠 연결됨: 촬영 순간의 화면이 전송됩니다.';}
+  catch(e){$('camhint').textContent='웹캠 권한 실패: '+e.message;}
+};
+function sendWebcam(){
+  const v=$('vid');if(!v.videoWidth)return;const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;
+  c.getContext('2d').drawImage(v,0,0);c.toBlob(b=>{post('/hw/camera',b,'image/jpeg');$('snap').src=URL.createObjectURL(b);$('snap').style.display='block';},'image/jpeg',0.8);
+}
+$('photo').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;const img=new Image();img.onload=()=>{
+    const sc=Math.min(1,1024/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*sc;c.height=img.height*sc;
+    c.getContext('2d').drawImage(img,0,0,c.width,c.height);c.toBlob(b=>{post('/hw/camera',b,'image/jpeg');$('snap').src=URL.createObjectURL(b);$('snap').style.display='block';
+      $('camhint').textContent='이 사진이 다음 촬영부터 찍힙니다.';},'image/jpeg',0.85);};img.src=URL.createObjectURL(f);
+};
+frameLoop();stateLoop();
+</script></body></html>

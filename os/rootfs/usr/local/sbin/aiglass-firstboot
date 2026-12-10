@@ -1,0 +1,216 @@
+#!/usr/bin/python3 -I
+"""AiGlass: apply [wifi] from /boot/firmware/aiglass.toml to NetworkManager.
+
+Runs every boot before NetworkManager (aiglass-firstboot.service) but only
+rewrites things when the [wifi] section changed. Writes keyfiles named
+aiglass-*.nmconnection; connections made any other way are left alone.
+
+Exit codes: 0 ok / nothing to do, 1 config error (logged, boot continues).
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+import tomllib
+import uuid
+from pathlib import Path
+
+ROOT = Path(os.environ.get("AIGLASS_ROOT", "/"))
+CONFIG = ROOT / os.environ.get("AIGLASS_CONFIG_REL", "boot/firmware/aiglass.toml")
+CMDLINE = ROOT / "boot/firmware/cmdline.txt"
+NM_DIR = ROOT / "etc/NetworkManager/system-connections"
+NM_STATE = ROOT / "var/lib/NetworkManager/NetworkManager.state"
+STAMP = ROOT / "var/lib/aiglass-os/wifi.sha256"
+DRY_SYSTEM = os.environ.get("AIGLASS_NO_SYSTEM") == "1"  # tests
+
+PLACEHOLDER_SSIDS = {"", "MyPhoneHotspot"}
+PLACEHOLDER_PASSWORDS = {"********"}
+NS = uuid.UUID("5b0f6a52-4f0e-4c55-9a7e-a16c1a55a000")
+
+
+def log(msg: str) -> None:
+    print(f"aiglass-firstboot: {msg}", flush=True)
+
+
+def load_config(path: Path) -> dict:
+    raw = path.read_bytes()
+    text = raw.decode("utf-8-sig", errors="replace")  # Windows Notepad BOM
+    return tomllib.loads(text)
+
+
+class ConfigError(Exception):
+    pass
+
+
+def parse_networks(wifi: dict) -> list[dict]:
+    """Return [{ssid, password, hidden, priority}] in priority order."""
+    entries = []
+    if "ssid" in wifi:
+        entries.append({k: wifi.get(k) for k in ("ssid", "password", "hidden")})
+    extra = wifi.get("networks", [])
+    if not isinstance(extra, list):
+        raise ConfigError("[[wifi.networks]] must be an array of tables")
+    entries.extend(extra)
+
+    out, seen = [], set()
+    for i, e in enumerate(entries):
+        if not isinstance(e, dict):
+            raise ConfigError(f"wifi network #{i + 1} is not a table")
+        ssid = e.get("ssid", "")
+        pw = e.get("password", "") or ""
+        if not isinstance(ssid, str) or not isinstance(pw, str):
+            raise ConfigError(f"wifi network #{i + 1}: ssid/password must be strings")
+        if ssid in PLACEHOLDER_SSIDS and (pw in PLACEHOLDER_PASSWORDS or pw == ""):
+            log(f"skip placeholder network #{i + 1}")
+            continue
+        if pw in PLACEHOLDER_PASSWORDS:
+            log(f"skip '{ssid}': password is still the placeholder")
+            continue
+        if len(ssid.encode()) > 32:
+            raise ConfigError(f"ssid '{ssid}' is longer than 32 bytes")
+        if pw and not (8 <= len(pw) <= 63 or re.fullmatch(r"[0-9a-fA-F]{64}", pw)):
+            raise ConfigError(f"'{ssid}': WPA password must be 8-63 characters")
+        if ssid in seen:
+            continue
+        seen.add(ssid)
+        out.append({
+            "ssid": ssid,
+            "password": pw,
+            "hidden": bool(e.get("hidden", False)),
+            # first entry gets the highest priority
+            "priority": 100 - len(out),
+        })
+    return out
+
+
+def kf_escape(value: str) -> str:
+    """GKeyFile string escaping."""
+    v = (value.replace("\\", "\\\\").replace("\n", "\\n")
+         .replace("\t", "\\t").replace("\r", "\\r"))
+    if v.startswith(" "):
+        v = "\\s" + v[1:]
+    return v
+
+
+def kf_ssid(ssid: str) -> str:
+    # plain text when it's boring, else NM's byte-list form (always unambiguous)
+    if re.fullmatch(r"[A-Za-z0-9_.\-][A-Za-z0-9 _.\-]*", ssid) and not ssid.endswith(" "):
+        return ssid
+    return "".join(f"{b};" for b in ssid.encode())
+
+
+def nm_keyfile(idx: int, net: dict) -> str:
+    cid = f"aiglass-{idx}"
+    u = uuid.uuid5(NS, net["ssid"])
+    lines = [
+        "[connection]",
+        f"id={cid}",
+        f"uuid={u}",
+        "type=wifi",
+        "autoconnect=true",
+        f"autoconnect-priority={net['priority']}",
+        "",
+        "[wifi]",
+        "mode=infrastructure",
+        f"ssid={kf_ssid(net['ssid'])}",
+    ]
+    if net["hidden"]:
+        lines.append("hidden=true")
+    if net["password"]:
+        lines += ["", "[wifi-security]", "key-mgmt=wpa-psk", f"psk={kf_escape(net['password'])}"]
+    lines += ["", "[ipv4]", "method=auto", "", "[ipv6]", "method=auto", "addr-gen-mode=default", ""]
+    return "\n".join(lines)
+
+
+def write_connections(nets: list[dict]) -> None:
+    NM_DIR.mkdir(parents=True, exist_ok=True)
+    for old in NM_DIR.glob("aiglass-*.nmconnection"):
+        old.unlink()
+    for i, net in enumerate(nets, 1):
+        p = NM_DIR / f"aiglass-{i}.nmconnection"
+        fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        with os.fdopen(fd, "w") as f:
+            f.write(nm_keyfile(i, net))
+        os.chmod(p, 0o600)
+        log(f"wrote {p.name} for '{net['ssid']}'")
+
+
+def set_country(cc: str) -> None:
+    cc = cc.upper()
+    if not re.fullmatch(r"[A-Z]{2}", cc):
+        raise ConfigError(f"wifi.country '{cc}' must be a 2-letter code like KR")
+    # cmdline regdom (takes effect next boot) — only touch the FAT file if needed
+    if CMDLINE.exists():
+        line = CMDLINE.read_text().strip()
+        new = re.sub(r"\s*cfg80211\.ieee80211_regdom=\S*", "", line) + f" cfg80211.ieee80211_regdom={cc}"
+        if new != line:
+            CMDLINE.write_text(new + "\n")
+            log(f"cmdline.txt regdom={cc}")
+    # radios on: NetworkManager ships with WiFi disabled until a country is set
+    if NM_STATE.exists():
+        s = NM_STATE.read_text()
+        s2 = re.sub(r"(?m)^WirelessEnabled=.*$", "WirelessEnabled=true", s)
+        if s2 != s:
+            NM_STATE.write_text(s2)
+    if not DRY_SYSTEM:
+        for cmd in (["iw", "reg", "set", cc], ["rfkill", "unblock", "wifi"]):
+            subprocess.run(cmd, check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        for p in Path("/var/lib/systemd/rfkill").glob("*:wlan"):
+            try:
+                p.write_text("0\n")
+            except OSError:
+                pass
+
+
+def nm_running() -> bool:
+    if DRY_SYSTEM:
+        return False
+    r = subprocess.run(["systemctl", "is-active", "--quiet", "NetworkManager"], check=False)
+    return r.returncode == 0
+
+
+def main() -> int:
+    if not CONFIG.exists():
+        log(f"{CONFIG} not found, nothing to do")
+        return 0
+    try:
+        cfg = load_config(CONFIG)
+    except (tomllib.TOMLDecodeError, OSError) as e:
+        log(f"cannot parse {CONFIG}: {e}")
+        return 1
+    wifi = cfg.get("wifi", {})
+    if not isinstance(wifi, dict):
+        log("[wifi] must be a table")
+        return 1
+
+    digest = hashlib.sha256(json.dumps(wifi, sort_keys=True, default=str).encode()).hexdigest()
+    have_files = any(NM_DIR.glob("aiglass-*.nmconnection")) if NM_DIR.exists() else False
+    if STAMP.exists() and STAMP.read_text().strip() == digest and (have_files or not wifi):
+        log("[wifi] unchanged")
+        return 0
+
+    try:
+        set_country(str(wifi.get("country", "KR")))
+        nets = parse_networks(wifi)
+    except ConfigError as e:
+        log(f"config error: {e}")
+        return 1
+
+    write_connections(nets)
+    if not nets:
+        log("no Wi-Fi network configured yet (edit aiglass.toml [wifi])")
+    STAMP.parent.mkdir(parents=True, exist_ok=True)
+    STAMP.write_text(digest + "\n")
+
+    if nm_running():  # manual re-run after boot
+        subprocess.run(["nmcli", "connection", "reload"], check=False)
+        subprocess.run(["nmcli", "radio", "wifi", "on"], check=False)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

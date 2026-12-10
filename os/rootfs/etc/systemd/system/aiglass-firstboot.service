@@ -1,0 +1,17 @@
+[Unit]
+Description=AiGlass: apply /boot/firmware/aiglass.toml [wifi] to NetworkManager
+DefaultDependencies=no
+After=local-fs.target boot-firmware.mount systemd-rfkill.service
+Before=NetworkManager.service network-pre.target aiglass.service
+Wants=network-pre.target
+ConditionPathExists=/boot/firmware/aiglass.toml
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/python3 -I /usr/local/sbin/aiglass-firstboot
+# never block boot on a broken config
+SuccessExitStatus=1 2
+
+[Install]
+WantedBy=multi-user.target

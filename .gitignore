@@ -1,0 +1,23 @@
+# 빌드 산출물 (배포 이미지는 firmware/dist/에 커밋)
+build/
+build-*/
+firmware/build/
+firmware/sim/build*/
+firmware/test_apps/*/build/
+firmware/host_tests/platform/test_platform
+sdk/tests/fw/test_core
+sdk/tests/parity/dump
+sdk/tests/parity/*.txt
+sdk/python/build/
+*.egg-info/
+node_modules/
+__pycache__/
+.pytest_cache/
+sdkconfig
+sdkconfig.old
+managed_components/
+dependencies.lock
+# 비밀값
+.env
+*.pem
+secrets.*

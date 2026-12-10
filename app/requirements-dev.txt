@@ -1,0 +1,5 @@
+# PC 개발/테스트용 (Mock 모드)
+anthropic>=2.19,<3
+# HTTP 클라이언트는 anthropic 2.x 가 의존하는 httpx2 를 STT/TTS 에서도 재사용 (별도 설치 불필요)
+Pillow>=10
+pytest>=8

@@ -1,0 +1,48 @@
+menu "AiGlass board"
+
+choice AIGLASS_BOARD
+    prompt "Board profile"
+    default AIGLASS_BOARD_AIGLASS_V1
+    help
+        Selects boards/<profile>.h. Use sdkconfig.defaults.<profile> (tools/build.sh does this).
+
+config AIGLASS_BOARD_AIGLASS_V1
+    bool "aiglass_v1 (custom PCB, ESP32-S3R8 + 16 MB flash)"
+config AIGLASS_BOARD_DEVKIT_XIAO
+    bool "devkit_xiao (Seeed XIAO ESP32S3 Sense, 8 MB flash)"
+config AIGLASS_BOARD_EMULATOR
+    bool "emulator (Espressif QEMU, virtual peripherals + web hardware panel)"
+endchoice
+
+config AIGLASS_DISP_SPI_HZ
+    int "OLED SPI clock (Hz)"
+    range 1000000 10000000
+    default 8000000
+    help
+        Spec limit 8 MHz because of the long wire to the left panel.
+
+config AIGLASS_TOUCH_THRESHOLD_PCT
+    int "Touch threshold (% above benchmark)"
+    range 1 50
+    default 3
+    help
+        A pad counts as touched when the smoothed reading rises this many
+        percent above its benchmark (ESP32-S3 touch values rise when touched).
+        Tune per enclosure wall thickness.
+
+config AIGLASS_BATT_MAH
+    int "Battery capacity (mAh, both cells together)"
+    range 100 3000
+    default 500
+    help
+        Used by the battery estimate when no MAX17048 answers (DNP to save cost).
+
+config AIGLASS_CHG_MA
+    int "Charge current (mA)"
+    range 40 1000
+    default 250
+    help
+        Written to the BQ25186 at boot (its reset value is only 10 mA).
+        0.5 C of the battery is a safe default.
+
+endmenu

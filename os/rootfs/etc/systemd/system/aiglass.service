@@ -1,0 +1,25 @@
+[Unit]
+Description=AiGlass HUD app
+Documentation=file:///opt/aiglass/app/README.md
+After=local-fs.target sound.target aiglass-firstboot.service
+Wants=network.target
+# keep retrying forever (a bad config must not leave a dead HUD)
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=aiglass
+Group=aiglass
+WorkingDirectory=/opt/aiglass/app
+Environment=PYTHONUNBUFFERED=1
+Environment=PYTHONPATH=/opt/aiglass/app
+Environment=AIGLASS_CONFIG=/boot/firmware/aiglass.toml
+Environment=AIGLASS_DATA=/var/lib/aiglass
+Environment=AIGLASS_FONT_DIR=/usr/share/fonts/truetype/aiglass
+ExecStart=/opt/aiglass/venv/bin/python -m aiglass
+Restart=always
+RestartSec=2
+TimeoutStopSec=5
+
+[Install]
+WantedBy=multi-user.target

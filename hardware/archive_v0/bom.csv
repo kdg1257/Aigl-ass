@@ -1,0 +1,26 @@
+﻿ID,분류,부품,사양,필요수량,구매단위,AliExpress 추정가(USD),링크,국내 참고가,메모
+M1,메인,Raspberry Pi Zero 2 W (헤더 없음),"RP3A0 512MB, Wi-Fi",1,1개,19.0,https://www.aliexpress.com/w/wholesale-raspberry-pi-zero-2-w.html,"디바이스마트·엘레파츠 ≈ ₩27,000~32,000",공식가 $15(2026 가격 동결). 알리 리셀러 $17~22. 'WH(헤더)' 말고 'W' 구매
+M2,메인,microSD 16~32 GB A1,SanDisk/Samsung 정품,1,1개,5.0,https://www.aliexpress.com/w/wholesale-sandisk-micro-sd-32gb.html,"쿠팡 ≈ ₩6,000~8,000",가품 많음 → Choice/공식스토어. 집에 있으면 0원
+D1,디스플레이,"0.96"" OLED SSD1306 7핀 SPI 흰색","128x64, SPI/I2C 겸용 7핀",2,1개×2,4.4,https://www.aliexpress.us/item/3256808116625313.html,"≈ ₩5,000~7,000/개","초록 0.96"" SSD1306은 시판품 사실상 없음(흰·파랑·노랑파랑 2색만). **흰색** 선택, 노랑/파랑 2색 금지"
+D2,디스플레이,초록 조명 젤 필터 시트,"A5 이하, 초록(Primary Green 계열)",1,1장,1.5,https://www.aliexpress.com/w/wholesale-color-gel-filter-sheet.html,"화방/조명 ≈ ₩2,000",흰 OLED → 초록 HUD. 선택(빼면 흰색 HUD)
+O1,광학,양볼록 아크릴 렌즈 Ø25 f45,구글 카드보드 렌즈,2,2개,1.6,https://www.aliexpress.us/item/2251832697903012.html,"≈ ₩3,000",10개 묶음도 저렴 → 예비용으로 좋음
+O2,광학,투웨이 미러 아크릴 1 mm(하프미러용),"반투명 거울 아크릴, 작은 조각",2,1장(잘라서 2개),3.0,http://www.aliexpress.com/w/wholesale-2-way-acrylic-mirror.html,"아크릴 가게 ≈ ₩3,000~5,000",칼로 금 긋고 꺾어 25×25. 업그레이드: 유리 플레이트 빔스플리터(+$6~10). 큐브 빔스플리터($3)는 개당 ~40 g이라 비추천
+C1,카메라,OV5647 Pi Zero 카메라 15 cm FPC,"5MP, Zero 22핀 일체형",1,1개,5.5,https://www.aliexpress.us/item/3256804287635780.html,"≈ ₩9,000~12,000","화각 72° 기본(120°/160° 광각도 가능, 같은 가격대)"
+A1,오디오,INMP441 I2S MEMS 마이크 모듈,,1,1개,1.8,https://www.aliexpress.com/w/wholesale-inmp441.html,"≈ ₩4,000",2개 묶음이면 예비용
+A2,오디오,MAX98357A I2S 앰프 모듈,"3W class-D, 보라색",1,1개,1.1,https://he.aliexpress.com/w/wholesale-max98357a-amp.html,"≈ ₩4,000~6,000",
+A3,오디오,마이크로 스피커 8Ω 1W 1511,15×11×3.5 mm,1,2~5개 묶음,1.5,https://www.aliexpress.com/w/wholesale-8ohm-1w-speaker-1511.html,"≈ ₩1,500",
+P1,전원,"LiPo 603450 1200 mAh 3.7 V (보호회로, JST PH2.0)","6×34×50 mm, ≥1C",1,1개,4.5,https://www.aliexpress.com/w/wholesale-603450-1200mah.html,"디바이스마트 KC품 ≈ ₩7,000~9,000",알리 배터리는 항공특송 제한으로 일부 판매자만 한국 배송. 막히면 국내 KC품 구매(예산 +$2 내외). 1200mAh 103040(10×30×40)도 대안이나 두꺼움
+P2,전원,IP5306 충전+5V 승압 모듈 USB-C (LED 4개),"2.1A out, 25×20 mm",1,1개,1.2,https://www.aliexpress.com/w/wholesale-ip5306-type-c.html,"≈ ₩2,500",2개 사두면 실수 대비
+P3,전원,SS-12D00G3 미니 슬라이드 스위치,,1,10개,0.8,https://www.aliexpress.com/w/wholesale-ss12d00g3.html,"≈ ₩1,000",
+P4,전원,전해 캐패시터 220 µF 6.3~10 V (소형),Ø6.3×7.7,1,10개,0.8,https://www.aliexpress.com/w/wholesale-220uf-6-3v-capacitor.html,≈ ₩500,Pi 5V 입력 버퍼(USB-C 꽂을 때 재부팅 방지)
+P5,전원,JST PH2.0 2핀 암커넥터 + 리드선,배터리 결합용,1,10쌍,1.0,https://www.aliexpress.com/w/wholesale-jst-ph2-0-2pin-cable.html,"≈ ₩1,000",배터리에 인두 직접 대지 않기 위함
+B1,입력,택트 스위치 6×6×5 mm,4핀 DIP,4,20개,0.8,https://www.aliexpress.com/w/wholesale-tactile-switch-6x6x5.html,"≈ ₩1,000",A/B/C + IP5306 전원 버튼
+G1,선택,MAX17048 연료게이지 모듈,I2C,1,1개,1.6,https://www.aliexpress.com/w/wholesale-max17048.html,"≈ ₩4,000",선택 — 빼면 배터리 % 표시 없음
+W1,배선,실리콘 전선 30 AWG 6색 세트,각 색 5~10 m,1,1세트,3.5,https://www.aliexpress.com/w/wholesale-30awg-silicone-wire.html,"≈ ₩6,000",신호선(색 규칙은 wiring.md)
+W2,배선,실리콘 전선 28 AWG 빨강/검정,각 2~5 m,1,1세트,1.5,https://www.aliexpress.com/w/wholesale-28awg-silicone-wire.html,"≈ ₩2,000",5 V/GND 전원선
+W3,배선,PTFE 랩핑선 30 AWG(선택),OD 0.5 mm,1,1롤,1.5,https://www.aliexpress.com/w/wholesale-30awg-wire-wrap.html,"≈ ₩3,000",브리지 채널이 Ø3이면 필요. Ø4 채널이면 생략 가능 — 합계엔 포함
+W4,배선,열수축 튜브 세트 + 캡톤 테이프,Ø1~3 mm,1,1세트,2.5,https://www.aliexpress.com/w/wholesale-heat-shrink-tube-kit.html,"≈ ₩3,000",
+H1,기구,M2/M2.5 볼트·너트·인서트 세트,"M2×4/6, M2.5×4/6",1,1세트,2.5,https://www.aliexpress.com/w/wholesale-m2-m2-5-screw-kit.html,"≈ ₩4,000",
+H2,기구,PETG 필라멘트 ≈ 60 g 분,보유 필라멘트 사용,1,1kg의 6%,1.0,,,1 kg ≈ $14 기준 환산(이미 보유)
+SHIP,배송,배송비 여유분(Choice 무료배송 외 판매자),,,,8.0,,,
+TOTAL,,합계,,,,75.6,,,

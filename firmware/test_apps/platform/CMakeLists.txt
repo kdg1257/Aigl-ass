@@ -1,0 +1,15 @@
+# Platform smoke test: builds aiglass_bsp + aiglass_sys without WS4's app.
+#   idf.py -B build/devkit_xiao -DAIGLASS_BOARD=devkit_xiao build
+cmake_minimum_required(VERSION 3.16)
+get_filename_component(FW "${CMAKE_CURRENT_LIST_DIR}/../.." ABSOLUTE)
+if(NOT DEFINED AIGLASS_BOARD)
+    set(AIGLASS_BOARD aiglass_v1)
+endif()
+set(SDKCONFIG_DEFAULTS "${FW}/sdkconfig.defaults;${FW}/sdkconfig.defaults.${AIGLASS_BOARD}")
+set(SDKCONFIG "${CMAKE_BINARY_DIR}/sdkconfig")
+# partition CSVs are resolved relative to this project: copy them in (no symlinks on network shares)
+file(COPY "${FW}/partitions_16mb.csv" "${FW}/partitions_8mb.csv" DESTINATION "${CMAKE_CURRENT_LIST_DIR}")
+set(EXTRA_COMPONENT_DIRS "${FW}/components/aiglass_bsp" "${FW}/components/aiglass_sys" "${FW}/third_party")
+file(STRINGS "${FW}/version.txt" PROJECT_VER LIMIT_COUNT 1)
+include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+project(aiglass_platform_test)

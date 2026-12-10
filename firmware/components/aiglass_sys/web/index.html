@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AiGlass 설정</title>
+<style>
+:root{--bg:#0b0f0c;--card:#141a16;--line:#243029;--fg:#e8f3ea;--dim:#8fa597;--acc:#39e07a;--err:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif}
+header{padding:28px 20px 8px;max-width:560px;margin:auto}h1{margin:0;font-size:24px;letter-spacing:.5px}h1 b{color:var(--acc)}
+.sub{color:var(--dim);font-size:14px}main{max-width:560px;margin:auto;padding:8px 16px 48px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+h2{font-size:15px;margin:0 0 10px;color:var(--acc);font-weight:600}
+label{display:block;font-size:13px;color:var(--dim);margin:10px 0 4px}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0e1410;color:var(--fg);font-size:16px}
+input:focus,select:focus{outline:none;border-color:var(--acc)}
+.row{display:flex;gap:10px}.row>*{flex:1}
+button{appearance:none;border:0;border-radius:10px;padding:12px 16px;font-size:16px;font-weight:600;cursor:pointer;background:var(--acc);color:#04210f;width:100%;margin-top:14px}
+button.ghost{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.net{display:flex;justify-content:space-between;padding:9px 4px;border-bottom:1px solid var(--line);cursor:pointer}.net:last-child{border:0}
+.net small{color:var(--dim)}.hint{font-size:12px;color:var(--dim);margin-top:4px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2a21;border:1px solid var(--acc);padding:10px 16px;border-radius:10px;display:none}
+#toast.err{border-color:var(--err)}.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:14px}.kv span:nth-child(odd){color:var(--dim)}
+#pinbox{display:none}progress{width:100%;height:10px;margin-top:10px}
+</style>
+</head>
+<body>
+<header><h1><b>Ai</b>Glass</h1><div class="sub">안경 설정 — 저장하면 바로 적용됩니다</div></header>
+<main>
+<section id="pinbox"><h2>PIN 입력</h2><div class="hint">안경 화면에 표시된 6자리 PIN을 입력하세요.</div>
+<input id="pin" inputmode="numeric" maxlength="6" placeholder="000000"><button onclick="savePin()">확인</button></section>
+
+<section><h2>Wi-Fi</h2>
+<div id="nets" class="hint">주변 네트워크 검색 중…</div>
+<button class="ghost" onclick="scan()">다시 검색</button>
+<label>네트워크 이름 (SSID) — 1순위</label><input id="wifi.0.ssid" autocomplete="off">
+<label>비밀번호</label><input id="wifi.0.pass" type="password" placeholder="(변경 안 함)" autocomplete="new-password">
+<details><summary class="hint">추가 네트워크 (최대 4개)</summary><div id="more"></div></details>
+</section>
+
+<section><h2>AI</h2>
+<label>Anthropic API 키</label><input id="ai.key" type="password" placeholder="sk-ant-… (변경 안 함)" autocomplete="off">
+<div class="hint" id="ai.key.state"></div>
+<div class="row"><div><label>모델</label><input id="ai.model"></div>
+<div><label>응답 속도</label><select id="ai.effort"><option value="low">빠름 (low)</option><option value="medium">보통</option><option value="high">신중</option></select></div></div>
+<label>언어</label><select id="ai.lang"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select>
+<label>추가 지시 (선택)</label><input id="ai.sys" placeholder="비우면 기본">
+</section>
+
+<section><h2>음성</h2>
+<div class="row"><div><label>음성 인식</label><select id="stt.provider"><option value="openai">OpenAI</option><option value="google">Google</option></select></div>
+<div><label>음성 출력</label><select id="tts.provider"><option value="none">끔 (화면+효과음)</option><option value="openai">OpenAI</option><option value="google">Google</option></select></div></div>
+<label>음성 인식 API 키</label><input id="stt.key" type="password" placeholder="(변경 안 함)">
+<label>음성 출력 API 키</label><input id="tts.key" type="password" placeholder="(변경 안 함)">
+</section>
+
+<section><h2>화면 · 소리</h2>
+<label>디스플레이</label><select id="disp.mode"><option value="binocular">양안</option><option value="left">왼쪽만</option><option value="right">오른쪽만</option></select>
+<label>밝기 <span id="bv"></span></label><input id="disp.bright" type="range" min="10" max="200" oninput="bv.textContent=this.value">
+<label>볼륨 <span id="vv"></span></label><input id="aud.vol" type="range" min="0" max="80" oninput="vv.textContent=this.value">
+<label>자동 꺼짐 (분, 0 = 안 함)</label><input id="pwr.autooff" type="number" min="0" max="600">
+<label>사진 보관</label><select id="cam.keep"><option value="0">질문 후 삭제</option><option value="1">보관</option></select>
+</section>
+
+<button onclick="save()">저장</button>
+<button class="ghost" onclick="saveReboot()">저장 후 재시작</button>
+
+<section><h2>정보</h2><div class="kv" id="info"></div></section>
+<section><h2>펌웨어 업데이트</h2><input type="file" id="fw" accept=".bin"><progress id="prog" value="0" max="100" hidden></progress>
+<button class="ghost" onclick="ota()">업로드</button><div class="hint">aiglass-&lt;보드&gt;-app-&lt;버전&gt;.bin 파일 (ota_*.bin)</div></section>
+</main>
+<div id="toast"></div>
+<script>
+const $=id=>document.getElementById(id);let PIN=localStorage.pin||"";
+const INTS=["disp.bright","aud.vol","pwr.autooff","cam.keep"];
+function toast(t,e){const d=$("toast");d.textContent=t;d.className=e?"err":"";d.style.display="block";clearTimeout(d._t);d._t=setTimeout(()=>d.style.display="none",2600)}
+async function api(p,o={}){o.headers=Object.assign({"X-PIN":PIN},o.headers||{});const r=await fetch(p,o);if(r.status==401){$("pinbox").style.display="block";throw new Error("PIN 필요")}if(!r.ok)throw new Error(await r.text()||r.statusText);return r.headers.get("content-type")?.includes("json")?r.json():r.text()}
+function savePin(){PIN=$("pin").value.trim();localStorage.pin=PIN;$("pinbox").style.display="none";load()}
+let m="";for(let i=1;i<5;i++)m+=`<div class="row"><div><label>SSID ${i+1}</label><input id="wifi.${i}.ssid" autocomplete="off"></div><div><label>비밀번호</label><input id="wifi.${i}.pass" type="password" placeholder="(변경 안 함)"></div></div>`;$("more").innerHTML=m;
+async function load(){try{const c=await api("/api/config");for(const[k,v]of Object.entries(c.values)){const e=$(k);if(e)e.value=v}
+for(const[k,s]of Object.entries(c.secrets)){const e=$(k);if(e)e.placeholder=s?"●●●● 저장됨 (변경 안 함)":"(없음)"}
+$("ai.key.state").textContent=c.secrets["ai.key"]?"키가 저장되어 있습니다":"키를 입력하세요";bv.textContent=$("disp.bright").value;vv.textContent=$("aud.vol").value;info()}catch(e){toast(e.message,1)}}
+async function info(){const i=await api("/api/info");$("info").innerHTML=Object.entries({"보드":i.board,"펌웨어":i.fw,"기기 ID":i.id,"Wi-Fi":i.wifi_up?`연결됨 (${i.rssi} dBm, ${i.ip})`:"끊김","배터리":i.battery<0?"-":i.battery+"%"}).map(([k,v])=>`<span>${k}</span><span>${v}</span>`).join("")}
+async function scan(){$("nets").textContent="검색 중…";try{const l=await api("/api/scan");$("nets").innerHTML=l.length?l.map(n=>`<div class="net" onclick="$('wifi.0.ssid').value=this.dataset.s;$('wifi.0.pass').focus()" data-s="${n.ssid.replace(/"/g,'&quot;')}"><span>${n.ssid.replace(/</g,'&lt;')}</span><small>${n.rssi} dBm${n.open?" · 개방":""}</small></div>`).join(""):"검색된 네트워크 없음"}catch(e){$("nets").textContent=e.message}}
+function collect(){const o={};document.querySelectorAll("input[id],select[id]").forEach(e=>{const k=e.id;if(!k.includes(".")||e.type=="file")return;if(e.type=="password"){if(e.value)o[k]=e.value;return}o[k]=INTS.includes(k)?Number(e.value):e.value});return o}
+async function save(){try{await api("/api/config",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(collect())});toast("저장했습니다");load()}catch(e){toast(e.message,1)}}
+async function saveReboot(){await save();try{await api("/api/reboot",{method:"POST"})}catch(e){}toast("재시작합니다…")}
+async function ota(){const f=$("fw").files[0];if(!f)return toast("파일을 선택하세요",1);const p=$("prog");p.hidden=false;
+const x=new XMLHttpRequest();x.open("POST","/api/ota");x.setRequestHeader("X-PIN",PIN);x.upload.onprogress=e=>p.value=e.loaded*100/e.total;
+x.onload=()=>toast(x.status==200?"업데이트 완료, 재시작합니다":"실패: "+x.responseText,x.status!=200);x.onerror=()=>toast("업로드 실패",1);x.send(f)}
+load();scan();
+</script>
+</body>
+</html>

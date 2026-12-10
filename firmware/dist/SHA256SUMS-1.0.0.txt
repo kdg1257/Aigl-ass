@@ -1,0 +1,4 @@
+03bccd81ceedecd0601754d511c5f14954a1165b1ed99e7840cad0766f50c8f7  aiglass-aiglass_v1-1.0.0.bin
+b3fe036354148b96216f64ecc71926cc23b79b69438a55d3aefdad7da6938620  aiglass-aiglass_v1-app-1.0.0.bin
+1b7954967dd8a29c90121c93850154f861b1aebf41fa4d711d33a5cd5074c37d  aiglass-devkit_xiao-1.0.0.bin
+5bd4148fa48ba90e1e50e408ca2518b4fe3978cf9c458f3869d3b0f5464b6835  aiglass-devkit_xiao-app-1.0.0.bin

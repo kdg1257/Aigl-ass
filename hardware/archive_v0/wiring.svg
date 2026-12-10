@@ -1,0 +1,440 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1830" viewBox="0 0 1900 1830" font-family="NanumGothic, Noto Sans KR, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="1900" height="1830" fill="#fff"/>
+<text x="30" y="40" font-size="22" text-anchor="start" font-weight="bold" fill="#111">AiGlass v1 배선도 (명세 v0.4 §4 핀맵) — WS1</text>
+<text x="30" y="64" font-size="13" text-anchor="start" font-weight="normal" fill="#444">Raspberry Pi Zero 2 W 40핀 헤더(물리 핀 번호, BCM). 선 색 = 실제 전선 색. 점 = 연결(분기). 같은 색 선이 여럿이면 라벨로 구분.</text>
+<rect x="40" y="212" width="300" height="1052" fill="#f4f7f4" stroke="#2a6" stroke-width="2" rx="6"/>
+<text x="190" y="204" font-size="15" text-anchor="middle" font-weight="bold" fill="#111">Pi Zero 2 W (오른쪽 템플)</text>
+<circle cx="330" cy="230" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="234" font-size="12" text-anchor="start" font-weight="bold" fill="#111"> 1</text>
+<text x="80" y="234" font-size="12" text-anchor="start" font-weight="normal" fill="#111">3V3</text>
+<circle cx="330" cy="256" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="260" font-size="12" text-anchor="start" font-weight="bold" fill="#111"> 2</text>
+<text x="80" y="260" font-size="12" text-anchor="start" font-weight="normal" fill="#111">5V</text>
+<circle cx="330" cy="282" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="286" font-size="12" text-anchor="start" font-weight="bold" fill="#111"> 3</text>
+<text x="80" y="286" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO2 SDA</text>
+<circle cx="330" cy="308" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="312" font-size="12" text-anchor="start" font-weight="bold" fill="#111"> 4</text>
+<text x="80" y="312" font-size="12" text-anchor="start" font-weight="normal" fill="#111">5V</text>
+<circle cx="330" cy="334" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="338" font-size="12" text-anchor="start" font-weight="bold" fill="#111"> 5</text>
+<text x="80" y="338" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO3 SCL</text>
+<circle cx="330" cy="360" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="364" font-size="12" text-anchor="start" font-weight="bold" fill="#111"> 6</text>
+<text x="80" y="364" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="330" cy="386" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="390" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa"> 7</text>
+<text x="80" y="390" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO4</text>
+<circle cx="330" cy="412" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="416" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa"> 8</text>
+<text x="80" y="416" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO14 TXD</text>
+<circle cx="330" cy="438" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="442" font-size="12" text-anchor="start" font-weight="bold" fill="#111"> 9</text>
+<text x="80" y="442" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="330" cy="464" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="468" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">10</text>
+<text x="80" y="468" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO15 RXD</text>
+<circle cx="330" cy="490" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="494" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">11</text>
+<text x="80" y="494" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO17</text>
+<circle cx="330" cy="516" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="520" font-size="12" text-anchor="start" font-weight="bold" fill="#111">12</text>
+<text x="80" y="520" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO18 PCM_CLK</text>
+<circle cx="330" cy="542" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="546" font-size="12" text-anchor="start" font-weight="bold" fill="#111">13</text>
+<text x="80" y="546" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO27</text>
+<circle cx="330" cy="568" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="572" font-size="12" text-anchor="start" font-weight="bold" fill="#111">14</text>
+<text x="80" y="572" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="330" cy="594" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="598" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">15</text>
+<text x="80" y="598" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO22</text>
+<circle cx="330" cy="620" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="624" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">16</text>
+<text x="80" y="624" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO23</text>
+<circle cx="330" cy="646" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="650" font-size="12" text-anchor="start" font-weight="bold" fill="#111">17</text>
+<text x="80" y="650" font-size="12" text-anchor="start" font-weight="normal" fill="#111">3V3</text>
+<circle cx="330" cy="672" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="676" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">18</text>
+<text x="80" y="676" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO24</text>
+<circle cx="330" cy="698" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="702" font-size="12" text-anchor="start" font-weight="bold" fill="#111">19</text>
+<text x="80" y="702" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO10 MOSI</text>
+<circle cx="330" cy="724" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="728" font-size="12" text-anchor="start" font-weight="bold" fill="#111">20</text>
+<text x="80" y="728" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="330" cy="750" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="754" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">21</text>
+<text x="80" y="754" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO9 MISO</text>
+<circle cx="330" cy="776" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="780" font-size="12" text-anchor="start" font-weight="bold" fill="#111">22</text>
+<text x="80" y="780" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO25</text>
+<circle cx="330" cy="802" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="806" font-size="12" text-anchor="start" font-weight="bold" fill="#111">23</text>
+<text x="80" y="806" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO11 SCLK</text>
+<circle cx="330" cy="828" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="832" font-size="12" text-anchor="start" font-weight="bold" fill="#111">24</text>
+<text x="80" y="832" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO8 CE0</text>
+<circle cx="330" cy="854" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="858" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">25</text>
+<text x="80" y="858" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GND</text>
+<circle cx="330" cy="880" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="884" font-size="12" text-anchor="start" font-weight="bold" fill="#111">26</text>
+<text x="80" y="884" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO7 CE1</text>
+<circle cx="330" cy="906" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="910" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">27</text>
+<text x="80" y="910" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">ID_SD</text>
+<circle cx="330" cy="932" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="936" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">28</text>
+<text x="80" y="936" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">ID_SC</text>
+<circle cx="330" cy="958" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="962" font-size="12" text-anchor="start" font-weight="bold" fill="#111">29</text>
+<text x="80" y="962" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO5</text>
+<circle cx="330" cy="984" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="988" font-size="12" text-anchor="start" font-weight="bold" fill="#111">30</text>
+<text x="80" y="988" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="330" cy="1010" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1014" font-size="12" text-anchor="start" font-weight="bold" fill="#111">31</text>
+<text x="80" y="1014" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO6</text>
+<circle cx="330" cy="1036" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="1040" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">32</text>
+<text x="80" y="1040" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO12</text>
+<circle cx="330" cy="1062" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1066" font-size="12" text-anchor="start" font-weight="bold" fill="#111">33</text>
+<text x="80" y="1066" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO13</text>
+<circle cx="330" cy="1088" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1092" font-size="12" text-anchor="start" font-weight="bold" fill="#111">34</text>
+<text x="80" y="1092" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="330" cy="1114" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1118" font-size="12" text-anchor="start" font-weight="bold" fill="#111">35</text>
+<text x="80" y="1118" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO19 PCM_FS</text>
+<circle cx="330" cy="1140" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1144" font-size="12" text-anchor="start" font-weight="bold" fill="#111">36</text>
+<text x="80" y="1144" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO16</text>
+<circle cx="330" cy="1166" r="5" fill="#ddd" stroke="#555"/>
+<text x="50" y="1170" font-size="12" text-anchor="start" font-weight="bold" fill="#aaa">37</text>
+<text x="80" y="1170" font-size="12" text-anchor="start" font-weight="normal" fill="#aaa">GPIO26</text>
+<circle cx="330" cy="1192" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1196" font-size="12" text-anchor="start" font-weight="bold" fill="#111">38</text>
+<text x="80" y="1196" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO20 PCM_DIN</text>
+<circle cx="330" cy="1218" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1222" font-size="12" text-anchor="start" font-weight="bold" fill="#111">39</text>
+<text x="80" y="1222" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="330" cy="1244" r="5" fill="#c90" stroke="#555"/>
+<text x="50" y="1248" font-size="12" text-anchor="start" font-weight="bold" fill="#111">40</text>
+<text x="80" y="1248" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GPIO21 PCM_DOUT</text>
+<rect x="1240" y="200" width="300" height="196" fill="#f6f6fb" stroke="#557" stroke-width="2" rx="6"/>
+<text x="1248" y="218" font-size="13" text-anchor="start" font-weight="bold" fill="#111">왼쪽 OLED (SSD1306 7핀) — 왼쪽 포드, 브리지 통과</text>
+<circle cx="1240" cy="240" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="244" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="1240" cy="264" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="268" font-size="12" text-anchor="start" font-weight="normal" fill="#111">VCC</text>
+<circle cx="1240" cy="288" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="292" font-size="12" text-anchor="start" font-weight="normal" fill="#111">D0</text>
+<circle cx="1240" cy="312" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="316" font-size="12" text-anchor="start" font-weight="normal" fill="#111">D1</text>
+<circle cx="1240" cy="336" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="340" font-size="12" text-anchor="start" font-weight="normal" fill="#111">RES</text>
+<circle cx="1240" cy="360" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="364" font-size="12" text-anchor="start" font-weight="normal" fill="#111">DC</text>
+<circle cx="1240" cy="384" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="388" font-size="12" text-anchor="start" font-weight="normal" fill="#111">CS</text>
+<rect x="1240" y="414" width="300" height="196" fill="#f6f6fb" stroke="#557" stroke-width="2" rx="6"/>
+<text x="1248" y="432" font-size="13" text-anchor="start" font-weight="bold" fill="#111">오른쪽 OLED (SSD1306 7핀) — 오른쪽 포드</text>
+<circle cx="1240" cy="454" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="458" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="1240" cy="478" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="482" font-size="12" text-anchor="start" font-weight="normal" fill="#111">VCC</text>
+<circle cx="1240" cy="502" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="506" font-size="12" text-anchor="start" font-weight="normal" fill="#111">D0</text>
+<circle cx="1240" cy="526" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="530" font-size="12" text-anchor="start" font-weight="normal" fill="#111">D1</text>
+<circle cx="1240" cy="550" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="554" font-size="12" text-anchor="start" font-weight="normal" fill="#111">RES</text>
+<circle cx="1240" cy="574" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="578" font-size="12" text-anchor="start" font-weight="normal" fill="#111">DC</text>
+<circle cx="1240" cy="598" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="602" font-size="12" text-anchor="start" font-weight="normal" fill="#111">CS</text>
+<rect x="1240" y="628" width="300" height="172" fill="#f6f6fb" stroke="#557" stroke-width="2" rx="6"/>
+<text x="1248" y="646" font-size="13" text-anchor="start" font-weight="bold" fill="#111">INMP441 마이크 — 오른쪽 템플 앞</text>
+<circle cx="1240" cy="668" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="672" font-size="12" text-anchor="start" font-weight="normal" fill="#111">VDD</text>
+<circle cx="1240" cy="692" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="696" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="1240" cy="716" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="720" font-size="12" text-anchor="start" font-weight="normal" fill="#111">L/R</text>
+<circle cx="1240" cy="740" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="744" font-size="12" text-anchor="start" font-weight="normal" fill="#111">SCK</text>
+<circle cx="1240" cy="764" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="768" font-size="12" text-anchor="start" font-weight="normal" fill="#111">WS</text>
+<circle cx="1240" cy="788" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="792" font-size="12" text-anchor="start" font-weight="normal" fill="#111">SD</text>
+<rect x="1240" y="818" width="300" height="244" fill="#f6f6fb" stroke="#557" stroke-width="2" rx="6"/>
+<text x="1248" y="836" font-size="13" text-anchor="start" font-weight="bold" fill="#111">MAX98357A 앰프 — 오른쪽 템플 귀 근처</text>
+<circle cx="1240" cy="858" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="862" font-size="12" text-anchor="start" font-weight="normal" fill="#111">VIN</text>
+<circle cx="1240" cy="882" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="886" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="1240" cy="906" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="910" font-size="12" text-anchor="start" font-weight="normal" fill="#111">SD</text>
+<circle cx="1240" cy="930" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="934" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GAIN</text>
+<circle cx="1240" cy="954" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="958" font-size="12" text-anchor="start" font-weight="normal" fill="#111">DIN</text>
+<circle cx="1240" cy="978" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="982" font-size="12" text-anchor="start" font-weight="normal" fill="#111">BCLK</text>
+<circle cx="1240" cy="1002" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1006" font-size="12" text-anchor="start" font-weight="normal" fill="#111">LRC</text>
+<circle cx="1240" cy="1026" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1030" font-size="12" text-anchor="start" font-weight="normal" fill="#111">OUT+</text>
+<circle cx="1240" cy="1050" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1054" font-size="12" text-anchor="start" font-weight="normal" fill="#111">OUT-</text>
+<rect x="1240" y="1080" width="300" height="124" fill="#f6f6fb" stroke="#557" stroke-width="2" rx="6"/>
+<text x="1248" y="1098" font-size="13" text-anchor="start" font-weight="bold" fill="#111">버튼 A/B/C — 오른쪽 템플 위</text>
+<circle cx="1240" cy="1120" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1124" font-size="12" text-anchor="start" font-weight="normal" fill="#111">A</text>
+<circle cx="1240" cy="1144" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1148" font-size="12" text-anchor="start" font-weight="normal" fill="#111">B</text>
+<circle cx="1240" cy="1168" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1172" font-size="12" text-anchor="start" font-weight="normal" fill="#111">C</text>
+<circle cx="1240" cy="1192" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1196" font-size="12" text-anchor="start" font-weight="normal" fill="#111">COM(GND)</text>
+<rect x="1240" y="1222" width="300" height="172" fill="#f6f6fb" stroke="#557" stroke-width="2" rx="6"/>
+<text x="1248" y="1240" font-size="13" text-anchor="start" font-weight="bold" fill="#111">MAX17048 (선택) — 왼쪽 템플</text>
+<circle cx="1240" cy="1262" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1266" font-size="12" text-anchor="start" font-weight="normal" fill="#111">VIN</text>
+<circle cx="1240" cy="1286" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1290" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND</text>
+<circle cx="1240" cy="1310" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1314" font-size="12" text-anchor="start" font-weight="normal" fill="#111">SDA</text>
+<circle cx="1240" cy="1334" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1338" font-size="12" text-anchor="start" font-weight="normal" fill="#111">SCL</text>
+<circle cx="1240" cy="1358" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1362" font-size="12" text-anchor="start" font-weight="normal" fill="#111">CELL+</text>
+<circle cx="1240" cy="1382" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1386" font-size="12" text-anchor="start" font-weight="normal" fill="#111">CELL-</text>
+<rect x="1240" y="1412" width="300" height="148" fill="#f6f6fb" stroke="#557" stroke-width="2" rx="6"/>
+<text x="1248" y="1430" font-size="13" text-anchor="start" font-weight="bold" fill="#111">IP5306 충전/승압 — 왼쪽 템플</text>
+<circle cx="1240" cy="1452" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1456" font-size="12" text-anchor="start" font-weight="normal" fill="#111">5V OUT</text>
+<circle cx="1240" cy="1476" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1480" font-size="12" text-anchor="start" font-weight="normal" fill="#111">GND OUT</text>
+<circle cx="1240" cy="1500" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1504" font-size="12" text-anchor="start" font-weight="normal" fill="#111">BAT+</text>
+<circle cx="1240" cy="1524" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1528" font-size="12" text-anchor="start" font-weight="normal" fill="#111">BAT-</text>
+<circle cx="1240" cy="1548" r="5" fill="#c90" stroke="#555"/>
+<text x="1252" y="1552" font-size="12" text-anchor="start" font-weight="normal" fill="#111">KEY</text>
+<line x1="395.38461538461536" y1="256" x2="395.38461538461536" y2="1452" stroke="#d62828" stroke-width="3.2"/>
+<line x1="330" y1="256" x2="395.38461538461536" y2="256" stroke="#d62828" stroke-width="3.2"/>
+<circle cx="395.38461538461536" cy="256" r="3" fill="#d62828"/>
+<line x1="330" y1="308" x2="395.38461538461536" y2="308" stroke="#d62828" stroke-width="3.2"/>
+<circle cx="395.38461538461536" cy="308" r="3" fill="#d62828"/>
+<line x1="395.38461538461536" y1="1452" x2="1240" y2="1452" stroke="#d62828" stroke-width="3.2"/>
+<circle cx="395.38461538461536" cy="1452" r="3" fill="#d62828"/>
+<line x1="395.38461538461536" y1="858" x2="1240" y2="858" stroke="#d62828" stroke-width="3.2"/>
+<circle cx="395.38461538461536" cy="858" r="3" fill="#d62828"/>
+<text transform="translate(392.38461538461536,250) rotate(-60)" font-size="11" fill="#d62828">5 V (28 AWG)</text>
+<line x1="426.15384615384613" y1="360" x2="426.15384615384613" y2="1476" stroke="#222" stroke-width="3.2"/>
+<line x1="330" y1="360" x2="426.15384615384613" y2="360" stroke="#222" stroke-width="3.2"/>
+<circle cx="426.15384615384613" cy="360" r="3" fill="#222"/>
+<line x1="426.15384615384613" y1="1476" x2="1240" y2="1476" stroke="#222" stroke-width="3.2"/>
+<circle cx="426.15384615384613" cy="1476" r="3" fill="#222"/>
+<text transform="translate(423.15384615384613,354) rotate(-60)" font-size="11" fill="#222">GND 전원 (28 AWG)</text>
+<line x1="456.9230769230769" y1="230" x2="456.9230769230769" y2="478" stroke="#d62828" stroke-width="1.8"/>
+<line x1="330" y1="230" x2="456.9230769230769" y2="230" stroke="#d62828" stroke-width="1.8"/>
+<circle cx="456.9230769230769" cy="230" r="3" fill="#d62828"/>
+<line x1="456.9230769230769" y1="264" x2="1240" y2="264" stroke="#d62828" stroke-width="1.8"/>
+<circle cx="456.9230769230769" cy="264" r="3" fill="#d62828"/>
+<line x1="456.9230769230769" y1="478" x2="1240" y2="478" stroke="#d62828" stroke-width="1.8"/>
+<circle cx="456.9230769230769" cy="478" r="3" fill="#d62828"/>
+<text transform="translate(453.9230769230769,224) rotate(-60)" font-size="11" fill="#d62828">3V3 → OLED (30 AWG, &#x27;3V3&#x27; 표시)</text>
+<line x1="487.6923076923077" y1="646" x2="487.6923076923077" y2="1262" stroke="#d62828" stroke-width="1.8"/>
+<line x1="330" y1="646" x2="487.6923076923077" y2="646" stroke="#d62828" stroke-width="1.8"/>
+<circle cx="487.6923076923077" cy="646" r="3" fill="#d62828"/>
+<line x1="487.6923076923077" y1="668" x2="1240" y2="668" stroke="#d62828" stroke-width="1.8"/>
+<circle cx="487.6923076923077" cy="668" r="3" fill="#d62828"/>
+<line x1="487.6923076923077" y1="1262" x2="1240" y2="1262" stroke="#d62828" stroke-width="1.8"/>
+<circle cx="487.6923076923077" cy="1262" r="3" fill="#d62828"/>
+<text transform="translate(484.6923076923077,640) rotate(-60)" font-size="11" fill="#d62828">3V3 → 마이크/게이지</text>
+<line x1="518.4615384615385" y1="240" x2="518.4615384615385" y2="438" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="438" x2="518.4615384615385" y2="438" stroke="#222" stroke-width="1.8"/>
+<circle cx="518.4615384615385" cy="438" r="3" fill="#222"/>
+<line x1="518.4615384615385" y1="240" x2="1240" y2="240" stroke="#222" stroke-width="1.8"/>
+<circle cx="518.4615384615385" cy="240" r="3" fill="#222"/>
+<text transform="translate(515.4615384615385,234) rotate(-60)" font-size="11" fill="#222">GND 왼쪽 OLED</text>
+<line x1="549.2307692307692" y1="454" x2="549.2307692307692" y2="724" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="724" x2="549.2307692307692" y2="724" stroke="#222" stroke-width="1.8"/>
+<circle cx="549.2307692307692" cy="724" r="3" fill="#222"/>
+<line x1="549.2307692307692" y1="454" x2="1240" y2="454" stroke="#222" stroke-width="1.8"/>
+<circle cx="549.2307692307692" cy="454" r="3" fill="#222"/>
+<text transform="translate(546.2307692307692,448) rotate(-60)" font-size="11" fill="#222">GND 오른쪽 OLED</text>
+<line x1="580.0" y1="692" x2="580.0" y2="1088" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="1088" x2="580.0" y2="1088" stroke="#222" stroke-width="1.8"/>
+<circle cx="580.0" cy="1088" r="3" fill="#222"/>
+<line x1="580.0" y1="692" x2="1240" y2="692" stroke="#222" stroke-width="1.8"/>
+<circle cx="580.0" cy="692" r="3" fill="#222"/>
+<line x1="580.0" y1="716" x2="1240" y2="716" stroke="#222" stroke-width="1.8"/>
+<circle cx="580.0" cy="716" r="3" fill="#222"/>
+<text transform="translate(577.0,686) rotate(-60)" font-size="11" fill="#222">GND 마이크 (+L/R 점퍼)</text>
+<line x1="610.7692307692307" y1="882" x2="610.7692307692307" y2="1218" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="1218" x2="610.7692307692307" y2="1218" stroke="#222" stroke-width="1.8"/>
+<circle cx="610.7692307692307" cy="1218" r="3" fill="#222"/>
+<line x1="610.7692307692307" y1="882" x2="1240" y2="882" stroke="#222" stroke-width="1.8"/>
+<circle cx="610.7692307692307" cy="882" r="3" fill="#222"/>
+<text transform="translate(607.7692307692307,876) rotate(-60)" font-size="11" fill="#222">GND 앰프</text>
+<line x1="641.5384615384615" y1="984" x2="641.5384615384615" y2="1192" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="984" x2="641.5384615384615" y2="984" stroke="#222" stroke-width="1.8"/>
+<circle cx="641.5384615384615" cy="984" r="3" fill="#222"/>
+<line x1="641.5384615384615" y1="1192" x2="1240" y2="1192" stroke="#222" stroke-width="1.8"/>
+<circle cx="641.5384615384615" cy="1192" r="3" fill="#222"/>
+<text transform="translate(638.5384615384615,978) rotate(-60)" font-size="11" fill="#222">GND 버튼 공통</text>
+<line x1="672.3076923076923" y1="568" x2="672.3076923076923" y2="1286" stroke="#222" stroke-width="1.8"/>
+<line x1="330" y1="568" x2="672.3076923076923" y2="568" stroke="#222" stroke-width="1.8"/>
+<circle cx="672.3076923076923" cy="568" r="3" fill="#222"/>
+<line x1="672.3076923076923" y1="1286" x2="1240" y2="1286" stroke="#222" stroke-width="1.8"/>
+<circle cx="672.3076923076923" cy="1286" r="3" fill="#222"/>
+<text transform="translate(669.3076923076923,562) rotate(-60)" font-size="11" fill="#222">GND 게이지</text>
+<line x1="703.076923076923" y1="288" x2="703.076923076923" y2="802" stroke="#e0a800" stroke-width="1.8"/>
+<line x1="330" y1="802" x2="703.076923076923" y2="802" stroke="#e0a800" stroke-width="1.8"/>
+<circle cx="703.076923076923" cy="802" r="3" fill="#e0a800"/>
+<line x1="703.076923076923" y1="288" x2="1240" y2="288" stroke="#e0a800" stroke-width="1.8"/>
+<circle cx="703.076923076923" cy="288" r="3" fill="#e0a800"/>
+<line x1="703.076923076923" y1="502" x2="1240" y2="502" stroke="#e0a800" stroke-width="1.8"/>
+<circle cx="703.076923076923" cy="502" r="3" fill="#e0a800"/>
+<text transform="translate(700.076923076923,282) rotate(-60)" font-size="11" fill="#e0a800">SPI0 SCLK (공유)</text>
+<line x1="733.8461538461538" y1="312" x2="733.8461538461538" y2="698" stroke="#1f6feb" stroke-width="1.8"/>
+<line x1="330" y1="698" x2="733.8461538461538" y2="698" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="733.8461538461538" cy="698" r="3" fill="#1f6feb"/>
+<line x1="733.8461538461538" y1="312" x2="1240" y2="312" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="733.8461538461538" cy="312" r="3" fill="#1f6feb"/>
+<line x1="733.8461538461538" y1="526" x2="1240" y2="526" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="733.8461538461538" cy="526" r="3" fill="#1f6feb"/>
+<text transform="translate(730.8461538461538,306) rotate(-60)" font-size="11" fill="#1f6feb">SPI0 MOSI (공유)</text>
+<line x1="764.6153846153846" y1="384" x2="764.6153846153846" y2="828" stroke="#2a9d3a" stroke-width="1.8"/>
+<line x1="330" y1="828" x2="764.6153846153846" y2="828" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="764.6153846153846" cy="828" r="3" fill="#2a9d3a"/>
+<line x1="764.6153846153846" y1="384" x2="1240" y2="384" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="764.6153846153846" cy="384" r="3" fill="#2a9d3a"/>
+<text transform="translate(761.6153846153846,378) rotate(-60)" font-size="11" fill="#2a9d3a">SPI0 CE0 → 왼쪽 CS</text>
+<line x1="795.3846153846154" y1="598" x2="795.3846153846154" y2="880" stroke="#2a9d3a" stroke-width="1.8"/>
+<line x1="330" y1="880" x2="795.3846153846154" y2="880" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="795.3846153846154" cy="880" r="3" fill="#2a9d3a"/>
+<line x1="795.3846153846154" y1="598" x2="1240" y2="598" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="795.3846153846154" cy="598" r="3" fill="#2a9d3a"/>
+<text transform="translate(792.3846153846154,592) rotate(-60)" font-size="11" fill="#2a9d3a">SPI0 CE1 → 오른쪽 CS</text>
+<line x1="826.1538461538461" y1="360" x2="826.1538461538461" y2="776" stroke="#9aa0a6" stroke-width="1.8"/>
+<line x1="330" y1="776" x2="826.1538461538461" y2="776" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="826.1538461538461" cy="776" r="3" fill="#9aa0a6"/>
+<line x1="826.1538461538461" y1="360" x2="1240" y2="360" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="826.1538461538461" cy="360" r="3" fill="#9aa0a6"/>
+<line x1="826.1538461538461" y1="574" x2="1240" y2="574" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="826.1538461538461" cy="574" r="3" fill="#9aa0a6"/>
+<text transform="translate(823.1538461538461,354) rotate(-60)" font-size="11" fill="#9aa0a6">OLED DC (공유)</text>
+<line x1="856.9230769230769" y1="336" x2="856.9230769230769" y2="550" stroke="#9aa0a6" stroke-width="1.8"/>
+<line x1="330" y1="542" x2="856.9230769230769" y2="542" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="856.9230769230769" cy="542" r="3" fill="#9aa0a6"/>
+<line x1="856.9230769230769" y1="336" x2="1240" y2="336" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="856.9230769230769" cy="336" r="3" fill="#9aa0a6"/>
+<line x1="856.9230769230769" y1="550" x2="1240" y2="550" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="856.9230769230769" cy="550" r="3" fill="#9aa0a6"/>
+<text transform="translate(853.9230769230769,330) rotate(-60)" font-size="11" fill="#9aa0a6">OLED RST (공유)</text>
+<line x1="887.6923076923077" y1="516" x2="887.6923076923077" y2="978" stroke="#e0a800" stroke-width="1.8"/>
+<line x1="330" y1="516" x2="887.6923076923077" y2="516" stroke="#e0a800" stroke-width="1.8"/>
+<circle cx="887.6923076923077" cy="516" r="3" fill="#e0a800"/>
+<line x1="887.6923076923077" y1="740" x2="1240" y2="740" stroke="#e0a800" stroke-width="1.8"/>
+<circle cx="887.6923076923077" cy="740" r="3" fill="#e0a800"/>
+<line x1="887.6923076923077" y1="978" x2="1240" y2="978" stroke="#e0a800" stroke-width="1.8"/>
+<circle cx="887.6923076923077" cy="978" r="3" fill="#e0a800"/>
+<text transform="translate(884.6923076923077,510) rotate(-60)" font-size="11" fill="#e0a800">I2S BCLK (공유)</text>
+<line x1="918.4615384615385" y1="764" x2="918.4615384615385" y2="1114" stroke="#2a9d3a" stroke-width="1.8"/>
+<line x1="330" y1="1114" x2="918.4615384615385" y2="1114" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="918.4615384615385" cy="1114" r="3" fill="#2a9d3a"/>
+<line x1="918.4615384615385" y1="764" x2="1240" y2="764" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="918.4615384615385" cy="764" r="3" fill="#2a9d3a"/>
+<line x1="918.4615384615385" y1="1002" x2="1240" y2="1002" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="918.4615384615385" cy="1002" r="3" fill="#2a9d3a"/>
+<text transform="translate(915.4615384615385,758) rotate(-60)" font-size="11" fill="#2a9d3a">I2S LRCLK/WS (공유)</text>
+<line x1="949.2307692307692" y1="788" x2="949.2307692307692" y2="1192" stroke="#1f6feb" stroke-width="1.8"/>
+<line x1="330" y1="1192" x2="949.2307692307692" y2="1192" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="949.2307692307692" cy="1192" r="3" fill="#1f6feb"/>
+<line x1="949.2307692307692" y1="788" x2="1240" y2="788" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="949.2307692307692" cy="788" r="3" fill="#1f6feb"/>
+<text transform="translate(946.2307692307692,782) rotate(-60)" font-size="11" fill="#1f6feb">I2S DIN ← 마이크 SD</text>
+<line x1="980.0" y1="954" x2="980.0" y2="1244" stroke="#1f6feb" stroke-width="1.8"/>
+<line x1="330" y1="1244" x2="980.0" y2="1244" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="980.0" cy="1244" r="3" fill="#1f6feb"/>
+<line x1="980.0" y1="954" x2="1240" y2="954" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="980.0" cy="954" r="3" fill="#1f6feb"/>
+<text transform="translate(977.0,948) rotate(-60)" font-size="11" fill="#1f6feb">I2S DOUT → 앰프 DIN</text>
+<line x1="1010.7692307692307" y1="906" x2="1010.7692307692307" y2="1140" stroke="#9aa0a6" stroke-width="1.8"/>
+<line x1="330" y1="1140" x2="1010.7692307692307" y2="1140" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1010.7692307692307" cy="1140" r="3" fill="#9aa0a6"/>
+<line x1="1010.7692307692307" y1="906" x2="1240" y2="906" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1010.7692307692307" cy="906" r="3" fill="#9aa0a6"/>
+<text transform="translate(1007.7692307692307,900) rotate(-60)" font-size="11" fill="#9aa0a6">앰프 SD (드라이버 제어)</text>
+<line x1="1041.5384615384617" y1="958" x2="1041.5384615384617" y2="1120" stroke="#9aa0a6" stroke-width="1.8"/>
+<line x1="330" y1="958" x2="1041.5384615384617" y2="958" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1041.5384615384617" cy="958" r="3" fill="#9aa0a6"/>
+<line x1="1041.5384615384617" y1="1120" x2="1240" y2="1120" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1041.5384615384617" cy="1120" r="3" fill="#9aa0a6"/>
+<text transform="translate(1038.5384615384617,952) rotate(-60)" font-size="11" fill="#9aa0a6">버튼 A (PTT)</text>
+<line x1="1072.3076923076924" y1="1010" x2="1072.3076923076924" y2="1144" stroke="#9aa0a6" stroke-width="1.8"/>
+<line x1="330" y1="1010" x2="1072.3076923076924" y2="1010" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1072.3076923076924" cy="1010" r="3" fill="#9aa0a6"/>
+<line x1="1072.3076923076924" y1="1144" x2="1240" y2="1144" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1072.3076923076924" cy="1144" r="3" fill="#9aa0a6"/>
+<text transform="translate(1069.3076923076924,1004) rotate(-60)" font-size="11" fill="#9aa0a6">버튼 B (촬영)</text>
+<line x1="1103.076923076923" y1="1062" x2="1103.076923076923" y2="1168" stroke="#9aa0a6" stroke-width="1.8"/>
+<line x1="330" y1="1062" x2="1103.076923076923" y2="1062" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1103.076923076923" cy="1062" r="3" fill="#9aa0a6"/>
+<line x1="1103.076923076923" y1="1168" x2="1240" y2="1168" stroke="#9aa0a6" stroke-width="1.8"/>
+<circle cx="1103.076923076923" cy="1168" r="3" fill="#9aa0a6"/>
+<text transform="translate(1100.076923076923,1056) rotate(-60)" font-size="11" fill="#9aa0a6">버튼 C (메뉴)</text>
+<line x1="1133.846153846154" y1="282" x2="1133.846153846154" y2="1310" stroke="#1f6feb" stroke-width="1.8"/>
+<line x1="330" y1="282" x2="1133.846153846154" y2="282" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="1133.846153846154" cy="282" r="3" fill="#1f6feb"/>
+<line x1="1133.846153846154" y1="1310" x2="1240" y2="1310" stroke="#1f6feb" stroke-width="1.8"/>
+<circle cx="1133.846153846154" cy="1310" r="3" fill="#1f6feb"/>
+<text transform="translate(1130.846153846154,276) rotate(-60)" font-size="11" fill="#1f6feb">I2C1 SDA (선택)</text>
+<line x1="1164.6153846153848" y1="334" x2="1164.6153846153848" y2="1334" stroke="#2a9d3a" stroke-width="1.8"/>
+<line x1="330" y1="334" x2="1164.6153846153848" y2="334" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="1164.6153846153848" cy="334" r="3" fill="#2a9d3a"/>
+<line x1="1164.6153846153848" y1="1334" x2="1240" y2="1334" stroke="#2a9d3a" stroke-width="1.8"/>
+<circle cx="1164.6153846153848" cy="1334" r="3" fill="#2a9d3a"/>
+<text transform="translate(1161.6153846153848,328) rotate(-60)" font-size="11" fill="#2a9d3a">I2C1 SCL (선택)</text>
+<rect x="1620" y="1012" width="120" height="44" fill="#fff" stroke="#555" rx="4"/>
+<text x="1680" y="1032" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">스피커 8Ω 1W</text>
+<text x="1680" y="1048" font-size="11" text-anchor="middle" font-weight="normal" fill="#111">(1511, 귀 방향)</text>
+<polyline points="1300,1026 1600,1026 1600,1034 1620,1034" fill="none" stroke="#d62828" stroke-width="1.8"/>
+<polyline points="1300,1050 1600,1050 1600,1034 1620,1034" fill="none" stroke="#222" stroke-width="1.8"/>
+<text x="1310" y="934" font-size="11" text-anchor="start" font-weight="normal" fill="#a00">미연결 (9 dB)</text>
+<text x="1290" y="910" font-size="11" text-anchor="start" font-weight="normal" fill="#111"></text>
+<rect x="1650" y="1454" width="140" height="56" fill="#fff4e6" stroke="#c60" stroke-width="2" rx="4"/>
+<text x="1720" y="1474" font-size="12" text-anchor="middle" font-weight="bold" fill="#111">LiPo 1200 mAh</text>
+<text x="1720" y="1490" font-size="11" text-anchor="middle" font-weight="normal" fill="#111">603450 보호회로</text>
+<text x="1720" y="1504" font-size="11" text-anchor="middle" font-weight="normal" fill="#111">JST PH2.0</text>
+<rect x="1572" y="1426" width="52" height="22" fill="#fff" stroke="#555" rx="3"/>
+<text x="1598" y="1441" font-size="11" text-anchor="middle" font-weight="bold" fill="#111">SW1</text>
+<text x="1598" y="1420" font-size="10" text-anchor="middle" font-weight="normal" fill="#111">슬라이드 스위치</text>
+<polyline points="1310,1500 1560,1500 1560,1437 1572,1437" fill="none" stroke="#d62828" stroke-width="3"/>
+<polyline points="1624,1437 1636,1437 1636,1470 1650,1470" fill="none" stroke="#d62828" stroke-width="3"/>
+<polyline points="1310,1524 1640,1524 1640,1500 1650,1500" fill="none" stroke="#222" stroke-width="3"/>
+<rect x="1620" y="1536" width="60" height="24" fill="#fff" stroke="#555" rx="3"/>
+<text x="1650" y="1552" font-size="11" text-anchor="middle" font-weight="bold" fill="#111">전원버튼</text>
+<line x1="1310" y1="1548" x2="1620" y2="1548" stroke="#9aa0a6" stroke-width="1.8"/>
+<text x="1685" y="1552" font-size="11" text-anchor="start" font-weight="normal" fill="#111">→ GND(BAT-)</text>
+<line x1="1310" y1="1358" x2="1680" y2="1358" stroke="#d62828" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="1684" y="1362" font-size="11" text-anchor="start" font-weight="normal" fill="#111">→ SW1 뒤 BAT+</text>
+<line x1="1310" y1="1382" x2="1680" y2="1382" stroke="#222" stroke-width="1.5" stroke-dasharray="5 3"/>
+<text x="1684" y="1386" font-size="11" text-anchor="start" font-weight="normal" fill="#111">→ BAT-</text>
+<text x="30" y="1628" font-size="14" text-anchor="start" font-weight="bold" fill="#111">주의/메모</text>
+<text x="30" y="1650" font-size="13" text-anchor="start" font-weight="normal" fill="#111">① 카메라 OV5647: Pi의 CSI 커넥터에 15 cm FPC 직결 (GPIO 사용 안 함). 금속 접점면 방향 확인(Zero: 접점이 PCB 쪽).</text>
+<text x="30" y="1672" font-size="13" text-anchor="start" font-weight="normal" fill="#111">② 앰프 SD 핀은 GPIO16(물리 36)에 연결. 소프트웨어(앱)가 아니라 오디오 드라이버(googlevoicehat)가 자동 제어. HIGH(3.3 V)=왼쪽 채널 모드.</text>
+<text x="30" y="1694" font-size="13" text-anchor="start" font-weight="normal" fill="#111">③ INMP441 L/R → GND (왼쪽 채널). MAX98357A GAIN 미연결(9 dB). 앰프 VIN은 5 V(소리 크기·효율 ↑).</text>
+<text x="30" y="1716" font-size="13" text-anchor="start" font-weight="normal" fill="#111">④ Pi 5 V 핀(2·4) 바로 옆에 220 uF 캐패시터(+는 5V, -는 GND). USB-C 꽂고 뺄 때 순간 정전으로 재부팅 방지.</text>
+<text x="30" y="1738" font-size="13" text-anchor="start" font-weight="normal" fill="#111">⑤ 브리지 통과선 9가닥: 5V·GND(28 AWG) + 왼쪽 OLED 7가닥(30 AWG). SPI 클럭 ≤ 8 MHz. SCLK 옆에 GND선을 나란히 꼬아 노이즈 감소.</text>
+<text x="30" y="1760" font-size="13" text-anchor="start" font-weight="normal" fill="#111">⑥ OLED RST는 두 화면 공유 — 앱이 리셋 1회만. CS만 다르고 나머지는 병렬(분기는 오른쪽 포드 근처에서 납땜 후 열수축).</text>
+<text x="30" y="1782" font-size="13" text-anchor="start" font-weight="normal" fill="#111">⑦ IP5306 KEY: 짧게 누름=켜기, Pi가 꺼져 45 mA 미만이 32초 지속되면 자동 차단. SW1은 보관·비상용 완전 차단(충전하려면 SW1 ON).</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTowNTNjMzI3MC0yYWYzLTQ4MmItYjRiZi00ZTIwYTYyNDZmOTAAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaFbLXYY8d90WRT9iVEtgEcIAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDphNWY5NGM0My1iNjgzLTRiOWEtOTJhNy01YmFhYWE0N2Q1NzFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNowR/c4e0mp5BTyxRw4NkmWAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg2HvtbhE9MCRYPpJfIPy5NWYMSN3cahMltQDus7XzoeakZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaHmiVtyXdLx6k/jvpTOAyncAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIG4Hx514aAmPoAHltMYeURT4EFwpricKnHXryH1wIl7nZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GZ3kZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjA1M2MzMjcwLTJhZjMtNDgyYi1iNGJmLTRlMjBhNjI0NmY5MC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjIyOGZkN2Y3LTQzYmMtNDhjYi1hYzMzLTE1ZjU3MzY2ZjA3MHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDYe+1uET0wJFg+kl8g/Lk1ZgxI3dxqEyW1AO6ztfOh5qJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggY3VYQvYtJv02j6oRXikWnFyrLPHtc/Kch9SJBQLnGU+iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggoNWkTbwka+uHRoZeXw53vRhwgrbzMkg/+D6qmesc6sJ0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNTb6v1EZndqUd76Lsoq10t5tA9v8fO18a6CporD6tHWX0icnjmviwGedGJg+FXazoU9GKQSoM5X85cQbnj/f6w=</c2pa:manifest></metadata></svg>

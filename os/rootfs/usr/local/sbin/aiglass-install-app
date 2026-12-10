@@ -1,0 +1,39 @@
+#!/bin/bash
+# Install / update the AiGlass app:  sudo aiglass-install-app <app-source-dir>
+#   <app-source-dir> contains the aiglass/ package and requirements.txt
+# Creates /opt/aiglass/venv (--system-site-packages: picamera2/libcamera/lgpio come from apt).
+set -euo pipefail
+SRC="${1:?usage: aiglass-install-app <app-source-dir>}"
+APP=/opt/aiglass/app
+VENV=/opt/aiglass/venv
+
+[ "$(id -u)" = 0 ] || { echo "run as root (sudo)" >&2; exit 1; }
+[ -d "$SRC/aiglass" ] || { echo "$SRC/aiglass not found — is this the app folder?" >&2; exit 1; }
+
+install -d -m 755 /opt/aiglass "$APP"
+rsync -a --delete --chown=root:root --chmod=D755,F644 \
+	--exclude '__pycache__' --exclude '.venv' --exclude 'venv' --exclude '.git' \
+	--exclude '.pytest_cache' --exclude '*.pyc' \
+	"$SRC/" "$APP/"
+
+if [ ! -x "$VENV/bin/python" ]; then
+	echo "[aiglass-install-app] creating venv"
+	python3 -m venv --system-site-packages "$VENV"
+fi
+"$VENV/bin/python" -m pip install --disable-pip-version-check --no-cache-dir -q --upgrade pip
+if [ -f "$APP/requirements.txt" ]; then
+	echo "[aiglass-install-app] pip install -r requirements.txt"
+	# picamera2 must come from apt (python3-picamera2); never pip-build it
+	grep -viE '^\s*picamera2\b' "$APP/requirements.txt" > /tmp/aiglass-req.txt || true
+	"$VENV/bin/python" -m pip install --disable-pip-version-check --no-cache-dir \
+		--prefer-binary -r /tmp/aiglass-req.txt
+	rm -f /tmp/aiglass-req.txt
+else
+	echo "[aiglass-install-app] WARNING: no requirements.txt" >&2
+fi
+"$VENV/bin/python" -m compileall -q "$APP" >/dev/null || true
+
+if [ -d /run/systemd/system ] && systemctl is-enabled --quiet aiglass.service 2>/dev/null; then
+	systemctl restart aiglass.service || true
+fi
+echo "[aiglass-install-app] done: $APP"
