@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>안경으로 메모 보내기</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 520px; margin: 24px auto; padding: 0 16px; background:#0f1211; color:#e3ece7; }
+  input, textarea, button { font: inherit; width: 100%; box-sizing: border-box; margin: 6px 0; padding: 10px; border-radius: 10px; border: 1px solid #2c3833; background:#171c1a; color: inherit; }
+  button { background: #1f7a45; border: none; font-weight: 600; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  .muted { color: #8a9a92; font-size: 13px; }
+</style>
+</head>
+<body>
+<h2>안경으로 메모 보내기</h2>
+<p class="muted">휴대폰·PC 브라우저에서 쓴 글을 안경 화면에 띄웁니다. 이 파일을 <code>python -m http.server</code> 로 열고(sdk 폴더에서), 안경과 같은 Wi-Fi 에서 접속하세요.</p>
+<label>안경 주소</label>
+<input id="url" value="ws://aiglass.local/sdk">
+<button id="connect">연결</button>
+<label>메모</label>
+<textarea id="memo" rows="5" placeholder="안경에 보여 줄 글"></textarea>
+<button id="send" disabled>보내기</button>
+<p class="muted" id="status">연결 안 됨</p>
+<script type="module">
+  // 내 프로젝트에서는 import { Glasses, ui } from '@aiglass/sdk' (번들러 사용 시)
+  import { Glasses, ui } from '../../js/dist/index.js';
+  const $ = (id) => document.getElementById(id);
+  if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') $('url').value = 'ws://localhost:8765/sdk';
+  let g;
+  $('connect').onclick = async () => {
+    $('status').textContent = '연결 중… (처음이면 안경에 PIN 이 뜹니다)';
+    try {
+      g = await Glasses.connect({ url: $('url').value, app: { id: 'dev.example.memo', name: '메모' }, permissions: ['notify'] });
+      await g.render(ui.card('메모', '아직 없음'));
+      $('send').disabled = false;
+      $('status').textContent = `연결됨: ${g.device.name ?? ''}`;
+      g.on('close', () => { $('send').disabled = true; $('status').textContent = '연결 끊김'; });
+    } catch (e) { $('status').textContent = '실패: ' + e.message; }
+  };
+  $('send').onclick = async () => {
+    const text = $('memo').value.trim();
+    if (!text) return;
+    await g.update({ id: 'body', text, scroll: 0 });
+    if (g.state !== 'foreground') {
+      try { await g.launch(); } catch { await g.notify({ title: '새 메모', body: text.slice(0, 80) }); }
+    }
+    $('status').textContent = '보냄 ✓';
+  };
+</script>
+</body>
+</html>

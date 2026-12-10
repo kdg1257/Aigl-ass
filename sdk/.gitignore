@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+tests/parity/dump
+tests/parity/*.txt
+tests/fw/test_core
