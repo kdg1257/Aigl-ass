@@ -77,8 +77,8 @@ splay_X0 = (y_h - (pcb_front_y - pcb[0])) + 4;   // PCB 뒤에서 꺾임
 arm_len  = 100;                // 힌지 → 귀 꺾임
 cam_head = [8.5, 8.5, 5.0];
 cam_barrel = 7.0;
-touch_x  = [31, 47, 63];      // PCB 기준 터치패드 중심 (WS1 갱신)
-usb_x    = 37; btn_x = 74; mic_x = 30; spk = [10, 7, 3];
+touch_x  = [27.5, 47, 60.5];  // PCB 기준 터치패드 중심 (WS1 배선 후 갱신, 명세 v1.10)
+usb_x    = 37; btn_x = 74; mic_x = 23.4; mic_y = 2.0; spk = [10, 7, 3];
 batt     = [4.0, 20, 33];      // 402030 + PCM (두께, 높이, 길이)
 batt_swell = 0.5; air_gap = 1.5;
 
@@ -350,7 +350,7 @@ module temple(right=true) {
       // 터치 표시: 바깥면 오목한 점 3개 (Ø4, 깊이 0.5: MJF 최소 디테일)
       for (tx = touch_x) translate([pcb_X0 + tx, t_T + 0.0, t_z0 + t_H/2]) rotate([-90,0,0]) cylinder(d=4, h=1, center=true);
       // 마이크 구멍 (바깥면 아래)
-      translate([pcb_X0 + mic_x, t_T - 1.5, t_z0 + 2.0]) rotate([-90,0,0]) cylinder(d=1.0, h=3, $fn=12);
+      translate([pcb_X0 + mic_x, t_T - 1.5, t_z0 + (t_H - pcb[1])/2 + mic_y])   /* MK1 PCB 기준 (23.4, 아래 변에서 2.0), 명세 dimensions.md */ rotate([-90,0,0]) cylinder(d=1.0, h=3, $fn=12);
       // USB-C (아래면)
       translate([pcb_X0 + usb_x - 4.6, t_T - t_wall_o - 1.0 - 3.4, t_z0 - 1]) cube([9.2, 3.4, 3]);
       translate([pcb_X0 + usb_x - 6, t_T - t_wall_o - 1.0 - 5.2, t_z0 - 1]) cube([12, 5.2, 1.6]);

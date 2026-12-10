@@ -1584,7 +1584,7 @@
   )
   (symbol (lib_id "aiglass:MK1") (at 355.6 273.05 0) (unit 1) (in_bom yes) (on_board yes) (dnp no) (uuid 6df854cb-fb1b-4726-855d-8d6d80012acb)
     (property "Reference" "MK1" (at 355.60 276.05 0) (effects (font (size 1.27 1.27))))
-    (property "Value" "SPH0641LU4H-1" (at 355.60 270.05 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "SPH0641LM4H-1" (at 355.60 270.05 0) (effects (font (size 1.27 1.27))))
     (property "Footprint" "Sensor_Audio:Knowles_LGA-5_3.5x2.65mm" (at 355.60 267.05 0) (effects (font (size 1.27 1.27)) hide))
     (property "Datasheet" "" (at 355.60 273.05 0) (effects (font (size 1.27 1.27)) hide))
     (property "MPN" "SPH0641LM4H-1" (at 355.60 273.05 0) (effects (font (size 1.27 1.27)) hide))
